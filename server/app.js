@@ -18,6 +18,17 @@ app.use(
   })
 );
 
+
+// app.use(
+//   cors({
+//     origin: [
+//       "http://localhost:5173",
+//       process.env.CLIENT_URL,
+//     ].filter(Boolean),
+//   })
+// );
+
+
 // Health check
 app.get("/", (req, res) => {
   res.status(200).json({

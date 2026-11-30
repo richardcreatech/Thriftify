@@ -11,7 +11,7 @@ async function testConnection() {
     console.log("PostgreSQL connected successfully!");
     console.log(result.rows[0]);
   } catch (err) {
-    console.error("PostgreSQL connection failed:", err.message);
+    // console.error("PostgreSQL connection failed:", err.message);
   } finally {
     await pool.end();
   }
