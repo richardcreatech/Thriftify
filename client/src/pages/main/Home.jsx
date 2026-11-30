@@ -1,32 +1,15 @@
-import React, { useState } from 'react'
 import MainAside from '../../components/MainAside'
 import ProfileSidebar from '../../components/ProfileSidebar'
 import "../../styles/main.css"
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import ProfileCard from '../../components/ProfileCard'
+import { Outlet } from 'react-router-dom'
 
 function Home() {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const isProfileRoute = location.pathname === '/main/profile'
-  const [activeProfileSection, setActiveProfileSection] = useState('overview')
-
-  const handleProfileSectionSelect = (section) => {
-    setActiveProfileSection(section)
-    if (!isProfileRoute) {
-      navigate('/main/profile')
-    }
-  }
-
   return (
       <main id='my_main_page'>
-          <ProfileSidebar
-            activeSection={isProfileRoute ? activeProfileSection : null}
-            onSelectSection={handleProfileSectionSelect}
-          />
+          <ProfileSidebar />
           <MainAside />
           <section id='main_content'>
-              <Outlet context={{ activeProfileSection }} />
+              <Outlet />
             
           </section>
     </main>

@@ -5,7 +5,12 @@ import LoginForm from "./components/LoginForm";
 import Home from "./pages/main/Home";
 import { Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/main/Dashboard";
-import Profile from "./pages/main/Profile";
+import ProfileLayout from "./pages/main/profile/ProfileLayout";
+import ProfileOverview from "./pages/main/profile/ProfileOverview";
+import PersonalInformation from "./pages/main/profile/PersonalInformation";
+import ChangeProfilePhoto from "./pages/main/profile/ChangeProfilePhoto";
+import ProfileSettings from "./pages/main/profile/ProfileSettings";
+import PasswordSecurity from "./pages/main/profile/PasswordSecurity";
 import Performance from "./pages/main/Performance";
 import Revenue from "./pages/main/Revenue";
 import Orders from "./pages/main/Orders";
@@ -39,7 +44,13 @@ function App() {
         <Route path="" element={<Marketplaces />} />
         <Route path="marketplaces/:id" element={<SingleMarket />} />
         <Route path="revenue" element={<Revenue />} />
-        <Route path="profile" element={<Profile />} />
+        <Route path="profile" element={<ProfileLayout />}>
+          <Route index element={<ProfileOverview />} />
+          <Route path="personal" element={<PersonalInformation />} />
+          <Route path="photo" element={<ChangeProfilePhoto />} />
+          <Route path="settings" element={<ProfileSettings />} />
+          <Route path="security" element={<PasswordSecurity />} />
+        </Route>
         <Route path="performance" element={<Performance />} />
         <Route path="orders" element={<Orders />} />
         <Route path="reviews" element={<Reviews />} />

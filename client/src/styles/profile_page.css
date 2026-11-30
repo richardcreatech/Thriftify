@@ -111,6 +111,53 @@
   font-size: 1.2rem;
 }
 
+.profile_security_form {
+  display: grid;
+  max-width: 480px;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.profile_security_form label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.profile_security_form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.7rem;
+  background: var(--field-background);
+  color: var(--app-text);
+  font: inherit;
+}
+
+.profile_security_hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.profile_security_form > button {
+  justify-self: start;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  background: #8a1db6;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile_security_form > button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 #layer_1,
 #layer_2 {
   display: grid;
