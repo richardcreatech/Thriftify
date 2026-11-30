@@ -1,6 +1,176 @@
 #profile_page {
-  height: 70%;
+  min-height: 100%;
+  height: auto;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+.profile_sidebar {
+  display: flex;
+  flex: 0 0 58px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 1rem 0.4rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.profile_sidebar_label {
+  margin-bottom: 0.35rem;
+  color: #77717d;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.profile_sidebar_link {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #a49eaa;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.profile_sidebar_link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.profile_sidebar_link.active {
+  background: rgba(192, 0, 255, 0.16);
+  color: #df8cff;
+}
+
+.profile_sidebar_link.active::before {
+  position: absolute;
+  left: -0.4rem;
+  width: 3px;
+  height: 20px;
+  border-radius: 0 3px 3px 0;
+  background: #c000ff;
+  content: "";
+}
+
+.profile_sidebar_link:focus-visible {
+  outline: 2px solid #df8cff;
+  outline-offset: 2px;
+}
+
+.profile_section_content {
+  min-width: 0;
+}
+
+.profile_details_section {
+  max-width: 920px;
+}
+
+.profile_section_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 4px 1.5rem;
+}
+
+.profile_section_header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+}
+
+.profile_section_header p {
+  margin: 0;
+  color: #aaa3b0;
+  line-height: 1.5;
+}
+
+.profile_section_header button,
+.profile_photo_panel button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  background: #8a1db6;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile_details_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile_details_grid > div {
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  background: #111;
+}
+
+.profile_details_grid dt {
+  margin-bottom: 0.45rem;
+  color: #aaa3b0;
+  font-size: 0.85rem;
+}
+
+.profile_details_grid dd {
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+
+.profile_details_grid .profile_detail_wide {
+  grid-column: 1 / -1;
+}
+
+.profile_photo_panel,
+.profile_security_notice {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.profile_photo_panel > img {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile_photo_panel h2,
+.profile_security_notice h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.profile_photo_panel p,
+.profile_security_notice p {
+  margin: 0 0 1rem;
+  color: #aaa3b0;
+  line-height: 1.5;
+}
+
+.profile_security_notice > svg {
+  color: #df8cff;
+  font-size: 1.2rem;
 }
 
 #layer_1,
@@ -63,11 +233,13 @@
   object-fit: cover;
 }
 #layer_1 {
-  height: 80%;
+  height: auto;
+  min-height: 220px;
   /* border: solid; */
 }
 #layer_2 {
-  height: 30%;
+  height: auto;
+  min-height: 120px;
 }
 
 #layer_2 article {
@@ -501,6 +673,37 @@
 }
 
 @media (max-width: 640px) {
+  .profile_sidebar {
+    flex-basis: 50px;
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+  }
+
+  .profile_sidebar_link.active::before {
+    left: -0.3rem;
+  }
+
+  .profile_section_header {
+    align-items: flex-start;
+  }
+
+  .profile_details_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile_details_grid .profile_detail_wide {
+    grid-column: auto;
+  }
+
+  .profile_photo_panel,
+  .profile_security_notice {
+    align-items: flex-start;
+  }
+
+  .profile_photo_panel {
+    flex-direction: column;
+  }
+
   #layer_1,
   #layer_2 {
     grid-template-columns: 1fr;

@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/profile_page.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faShieldHeart } from "@fortawesome/free-solid-svg-icons";
+import {
+  faLock,
+  faShieldHeart,
+} from "@fortawesome/free-solid-svg-icons";
+import { useOutletContext } from "react-router-dom";
 import { API_BASE_URL } from "../../config/api.js";
 
 function Profile() {
+  const { activeProfileSection: activeSection } = useOutletContext();
   const [user, setUser] = useState({});
   const [profileError, setProfileError] = useState("");
   const [isEditing, setIsEditing] = useState(false);
@@ -171,90 +176,176 @@ function Profile() {
 
   return (
     <section id="profile_page">
-      {profileError && <p className="profile_error">{profileError}</p>}
-      <div className="profile_edit_header">
-        <h1>My Profile</h1>
-        <button type="button" onClick={openEditor}>
-          Edit profile
-        </button>
-      </div>
-      <div id="layer_2">
-        <article className="my_info">
-          <h2>Total Products</h2>
-          <h1>{user.totalProducts}</h1>
-        </article>
+      <div className="profile_section_content">
+          {profileError && (
+            <p className="profile_error" role="alert">
+              {profileError}
+            </p>
+          )}
 
-        <article className="my_info">
-          <h2>Total Sales</h2>
-          <h1>{user.totalSales}</h1>
-        </article>
-
-        <article className="my_info">
-          <h2>My Markets</h2>
-          <h1>{user.marketplaces}</h1>
-        </article>
-      </div>
-      <div id="layer_1">
-        <article>
-          <img
-            src={user.avatar || "https://shorturl.at/KFqta"}
-            width={70}
-            alt=""
-          />
-        </article>
-        <article className="verified">
-          <h2>{user.username}</h2>
-          <small>
-            {user.verified && <FontAwesomeIcon icon={faShieldHeart} />}{" "}
-            {user.storeName}
-          </small>
-          <p>{user.bio}</p>
-        </article>
-        <article className="payment_card">
-          <div className="atm_card">
-            <div className="atm_card__shine" />
-            <div className="atm_card__shine atm_card__shine--2" />
-
-            <div className="atm_card__top">
-              <span className="atm_card__bank">
-                {user?.bank_details?.bank_name}
-              </span>
-              <div className="atm_card__logo">
-                <div className="atm_card__logo_inner" />
+          {activeSection === "overview" && (
+            <>
+              <div className="profile_edit_header">
+                <h1>My Profile</h1>
+                <button type="button" onClick={openEditor}>
+                  Edit profile
+                </button>
               </div>
-            </div>
+              <div id="layer_2">
+                <article className="my_info">
+                  <h2>Total Products</h2>
+                  <h1>{user.totalProducts ?? "—"}</h1>
+                </article>
+                <article className="my_info">
+                  <h2>Total Sales</h2>
+                  <h1>{user.totalSales ?? "—"}</h1>
+                </article>
+                <article className="my_info">
+                  <h2>My Markets</h2>
+                  <h1>{user.marketplaces ?? "—"}</h1>
+                </article>
+              </div>
+              <div id="layer_1">
+                <article>
+                  <img
+                    src={user.avatar || "https://shorturl.at/KFqta"}
+                    width={70}
+                    alt={`${user.storeName || "Store"} profile`}
+                  />
+                </article>
+                <article className="verified">
+                  <h2>{user.username || "Your username"}</h2>
+                  <small>
+                    {user.verified && <FontAwesomeIcon icon={faShieldHeart} />}{" "}
+                    {user.storeName || "Your store"}
+                  </small>
+                  <p>{user.bio || "Add a short introduction to your profile."}</p>
+                </article>
+                <article className="payment_card">
+                  <div className="atm_card">
+                    <div className="atm_card__shine" />
+                    <div className="atm_card__shine atm_card__shine--2" />
+                    <div className="atm_card__top">
+                      <span className="atm_card__bank">
+                        {user?.bank_details?.bank_name}
+                      </span>
+                      <div className="atm_card__logo">
+                        <div className="atm_card__logo_inner" />
+                      </div>
+                    </div>
+                    <div className="atm_card__mid">
+                      <div className="atm_chip">
+                        <div className="atm_chip__row" />
+                        <div className="atm_chip__row atm_chip__row--split">
+                          <div className="atm_chip__cell" />
+                          <div className="atm_chip__gap" />
+                          <div className="atm_chip__cell" />
+                        </div>
+                        <div className="atm_chip__row" />
+                      </div>
+                      <span className="atm_card__number">
+                        {user?.bank_details?.account_number}
+                      </span>
+                    </div>
+                    <div className="atm_card__bottom">
+                      <div>
+                        <p className="atm_card__holder_label">Card holder</p>
+                        <p className="atm_card__holder_name">
+                          {user?.bank_details?.account_name}
+                        </p>
+                      </div>
+                      {user?.verified && (
+                        <div className="atm_card__status">
+                          <span className="atm_card__status_dot" />
+                          <span className="atm_card__status_text">Verified</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </>
+          )}
 
-            <div className="atm_card__mid">
-              <div className="atm_chip">
-                <div className="atm_chip__row" />
-                <div className="atm_chip__row atm_chip__row--split">
-                  <div className="atm_chip__cell" />
-                  <div className="atm_chip__gap" />
-                  <div className="atm_chip__cell" />
+          {activeSection === "personal" && (
+            <section className="profile_details_section">
+              <header className="profile_section_header">
+                <div>
+                  <h1>Personal information</h1>
+                  <p>Manage the details shown on your seller profile.</p>
                 </div>
-                <div className="atm_chip__row" />
-              </div>
-              <span className="atm_card__number">
-                {user?.bank_details?.account_number}
-              </span>
-            </div>
+                <button type="button" onClick={openEditor}>
+                  Edit information
+                </button>
+              </header>
+              <dl className="profile_details_grid">
+                <div><dt>Username</dt><dd>{user.username || "Not provided"}</dd></div>
+                <div><dt>Store name</dt><dd>{user.storeName || "Not provided"}</dd></div>
+                <div><dt>Phone number</dt><dd>{user.phoneNumber || "Not provided"}</dd></div>
+                <div><dt>Country</dt><dd>{user.location || "Not provided"}</dd></div>
+                <div className="profile_detail_wide"><dt>Bio</dt><dd>{user.bio || "Not provided"}</dd></div>
+              </dl>
+            </section>
+          )}
 
-            <div className="atm_card__bottom">
-              <div>
-                <p className="atm_card__holder_label">Card holder</p>
-                <p className="atm_card__holder_name">
-                  {user?.bank_details?.account_name}
-                </p>
-              </div>
-              {user?.verified && (
-                <div className="atm_card__status">
-                  <span className="atm_card__status_dot" />
-                  <span className="atm_card__status_text">Verified</span>
+          {activeSection === "photo" && (
+            <section className="profile_details_section">
+              <header className="profile_section_header">
+                <div>
+                  <h1>Profile photo</h1>
+                  <p>Choose a clear image so customers can recognize your store.</p>
                 </div>
-              )}
-            </div>
-          </div>
-        </article>
+              </header>
+              <div className="profile_photo_panel">
+                <img
+                  src={user.avatar || "https://shorturl.at/KFqta"}
+                  alt={`${user.storeName || "Store"} profile`}
+                />
+                <div>
+                  <h2>{user.storeName || "Your store"}</h2>
+                  <p>JPG, PNG, or WebP images are supported.</p>
+                  <button type="button" onClick={openEditor}>
+                    Change photo
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === "account" && (
+            <section className="profile_details_section">
+              <header className="profile_section_header">
+                <div>
+                  <h1>Account settings</h1>
+                  <p>Review the account and payout information associated with your store.</p>
+                </div>
+              </header>
+              <dl className="profile_details_grid">
+                <div><dt>Account status</dt><dd>{user.status || "Not available"}</dd></div>
+                <div><dt>Bank</dt><dd>{user.bank_details?.bank_name || "Not provided"}</dd></div>
+                <div><dt>Account name</dt><dd>{user.bank_details?.account_name || "Not provided"}</dd></div>
+                <div><dt>Account number</dt><dd>{user.bank_details?.account_number || "Not provided"}</dd></div>
+              </dl>
+            </section>
+          )}
+
+          {activeSection === "security" && (
+            <section className="profile_details_section">
+              <header className="profile_section_header">
+                <div>
+                  <h1>Security and password</h1>
+                  <p>Information about your account security.</p>
+                </div>
+              </header>
+              <div className="profile_security_notice">
+                <FontAwesomeIcon icon={faLock} />
+                <div>
+                  <h2>Password</h2>
+                  <p>Password management is not available from profile settings.</p>
+                </div>
+              </div>
+            </section>
+          )}
       </div>
 
       {isEditing && (
