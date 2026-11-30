@@ -10,7 +10,7 @@ function ProgressBar({ value = 35, max = 100, color = "#6c63f6" }) {
       style={{
         width: "100%",
         height: "6px",
-        backgroundColor: "#e8e8e827",
+        backgroundColor: "var(--border-subtle)",
         borderRadius: "999px",
         overflow: "hidden",
       }}

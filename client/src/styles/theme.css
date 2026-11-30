@@ -1,0 +1,375 @@
+#main_content {
+  color: var(--app-text);
+}
+
+#main_content :is(input, select, textarea) {
+  color: var(--app-text);
+  background-color: var(--field-background);
+  border-color: var(--border);
+}
+
+#main_content :is(input, select, textarea)::placeholder {
+  color: var(--text-faint);
+}
+
+#auth_main {
+  color: var(--app-text);
+  background-color: var(--app-background);
+}
+
+:root[data-theme="light"] #my_main_page #main_content :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+  ) {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] #my_main_page #main_content :is(
+    p:not(.profile_error):not(.profile_edit_error),
+    small,
+    label,
+    dt,
+    dd
+  ) {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] #main_content :is(
+    .market_card,
+    .brand-card,
+    .performance_metric,
+    .performance_overview_content,
+    .performance_target_card,
+    .performance_state,
+    .performance_empty,
+    .revenue_info_card,
+    .withdraw_opt_card,
+    .change_account_details,
+    .Withdraw,
+    .a_review,
+    #rating_summary,
+    .profile_details_grid > div,
+    .profile_photo_panel,
+    .profile_security_notice
+  ) {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] #main_content :is(
+    .market_card_body h3,
+    .market_stats span,
+    .brand-card__name,
+    .performance_text,
+    .drawer_product_info h2,
+    .drawer_description h3
+  ) {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] #market_header p,
+:root[data-theme="light"] .market_card_body p,
+:root[data-theme="light"] .market_stats h4,
+:root[data-theme="light"] .a_review p,
+:root[data-theme="light"] .drawer_description p,
+:root[data-theme="light"] .drawer_field span,
+:root[data-theme="light"] .profile_section_header p,
+:root[data-theme="light"] .profile_photo_panel p,
+:root[data-theme="light"] .profile_security_notice p {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] #market_actions input,
+:root[data-theme="light"] #market_filters button,
+:root[data-theme="light"] .icon_btn,
+:root[data-theme="light"] #review_overview,
+:root[data-theme="light"] #review_overview select {
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] #market_filters button:hover,
+:root[data-theme="light"] .icon_btn:hover {
+  color: var(--app-text);
+  background: var(--sidebar-item-hover);
+}
+
+:root[data-theme="light"] #my_main_page #main_content #single_market_id {
+  --page-bg: var(--app-background);
+  --panel-bg: var(--surface);
+  --panel-bg-2: var(--surface-subtle);
+  --panel-border: var(--border);
+  --text-main: var(--app-text);
+  --text-muted: var(--app-text-muted);
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] #single_market_id .my_product,
+:root[data-theme="light"] #single_market_id .create_product_modal,
+:root[data-theme="light"] #single_market_id .edit_product_modal,
+:root[data-theme="light"] #single_market_id .delete_modal {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] #single_market_id .my_product .product_name,
+:root[data-theme="light"] #single_market_id .my_product .product_price,
+:root[data-theme="light"] #single_market_id .modal_header h2,
+:root[data-theme="light"] #single_market_id .details_section > label,
+:root[data-theme="light"] #single_market_id .create_product_modal form > h4,
+:root[data-theme="light"] #single_market_id .preview_details h2 {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] #single_market_id .my_search,
+:root[data-theme="light"] #single_market_id #product_categories li,
+:root[data-theme="light"] #single_market_id .my_product button:not(.incr_no_of_prod):not(.red_no_of_prod),
+:root[data-theme="light"] #single_market_id .close_modal,
+:root[data-theme="light"] #single_market_id .category_pill:not(.active),
+:root[data-theme="light"] #single_market_id .image_upload_box,
+:root[data-theme="light"] #single_market_id .image_preview {
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] #single_market_id .preview_details p,
+:root[data-theme="light"] #single_market_id .image_upload_box p {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] #single_market_id .create_product_modal input:not([type="file"]),
+:root[data-theme="light"] #single_market_id .details_section > input {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] #single_market_id .modal_overlay,
+:root[data-theme="light"] .product_drawer_overlay,
+:root[data-theme="light"] .market-modal-overlay {
+  background: var(--overlay);
+}
+
+:root[data-theme="light"] .market-modal {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] .market-modal-heading p,
+:root[data-theme="light"] .market-form-group > label,
+:root[data-theme="light"] .market-upload-copy strong,
+:root[data-theme="light"] .market-upload-copy span,
+:root[data-theme="light"] .market-upload-copy small {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .market-form-group input:not([type="file"]),
+:root[data-theme="light"] .market-form-group textarea,
+:root[data-theme="light"] .market-money-input,
+:root[data-theme="light"] .market-image-upload {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .market-money-input > span,
+:root[data-theme="light"] .market-upload-icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .market-modal-footer {
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] #performance_pg {
+  --performance-surface: var(--surface);
+  --performance-surface-raised: var(--surface-raised);
+  --performance-border: var(--border);
+  --performance-text: var(--app-text);
+  --performance-muted: var(--text-muted);
+}
+
+:root[data-theme="light"] #revenue_content :is(.Withdraw input, .Withdraw textarea) {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] #dashboard_pg .brand-card__desc {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] #reviews_pg,
+:root[data-theme="light"] #order_pg {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] #profile_page article {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] #profile_page .verified {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] .profile_edit_overlay {
+  background: var(--overlay);
+}
+
+:root[data-theme="light"] .profile_edit_dialog {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] .profile_edit_dialog_header p,
+:root[data-theme="light"] .profile_edit_dialog label {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .profile_edit_dialog input,
+:root[data-theme="light"] .profile_edit_dialog textarea {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .profile-card {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] .profile-name {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] .profile-username {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .notification {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] #main_content :is(.marketplace-modal, .market-modal) {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="light"] #main_content .marketplace-modal :is(input, textarea) {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] #auth_main .login-card,
+:root[data-theme="dark"] #onboarding_box {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="dark"] #auth_main .login-title,
+:root[data-theme="dark"] #onboarding_box .form_header h1,
+:root[data-theme="dark"] #onboarding_box #set_avatar h2 {
+  color: var(--app-text);
+}
+
+:root[data-theme="dark"] #auth_main .login-subtitle,
+:root[data-theme="dark"] #onboarding_box .form_header p,
+:root[data-theme="dark"] #onboarding_box .input_group label,
+:root[data-theme="dark"] #onboarding_box .input_group small,
+:root[data-theme="dark"] #onboarding_box .verification_footer {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] #auth_main .login-input,
+:root[data-theme="dark"] #onboarding_box .input_group input,
+:root[data-theme="dark"] #onboarding_box .otp_inputs input {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] #auth_main .login-input:focus,
+:root[data-theme="dark"] #onboarding_box .otp_inputs input:focus {
+  background: var(--surface-subtle);
+}
+
+:root[data-theme="dark"] #onboarding_box #profile_pic_preview {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] #onboarding_box #profile_pic_preview p {
+  color: var(--text-muted);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] #onboarding_box #profile_creation_pg > #set_avatar > button:not(#snap_me) {
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] #all_orders article,
+:root[data-theme="dark"] #main_content :is(.marketplace-modal, .market-modal, .product_drawer) {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+:root[data-theme="dark"] #all_orders article p,
+:root[data-theme="dark"] .marketplace-modal p {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] #main_content .marketplace-modal :is(input, textarea),
+:root[data-theme="dark"] .drawer_close {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .product_drawer_header,
+:root[data-theme="dark"] .product_drawer_footer {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .drawer_divider {
+  background: var(--border);
+}
+
+:root[data-theme="dark"] .notification {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}

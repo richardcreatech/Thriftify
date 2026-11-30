@@ -189,9 +189,9 @@ function Performance() {
                       <Tooltip
                         formatter={(value) => currencyFormatter.format(value)}
                         contentStyle={{
-                          color: "#f5f2f8",
-                          background: "#201d25",
-                          border: "1px solid #39333f",
+                          color: "var(--app-text)",
+                          background: "var(--surface)",
+                          border: "1px solid var(--border)",
                           borderRadius: 8,
                         }}
                       />

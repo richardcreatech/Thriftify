@@ -1,0 +1,119 @@
+.profile_sidebar {
+  display: flex;
+  flex: 0 0 58px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 1rem 0.4rem;
+  /* border-right: 1px solid var(--border-subtle); */
+  background: var(--sidebar-background);
+}
+
+.profile_sidebar_navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.profile_sidebar_spacer {
+  flex: 1;
+}
+
+.profile_sidebar_link {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.profile_sidebar_link:hover {
+  background: var(--sidebar-item-hover);
+  color: var(--app-text);
+}
+
+.profile_sidebar_link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* .profile_sidebar_link.active::before {
+  position: absolute;
+  left: -0.4rem;
+  width: 3px;
+  height: 20px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  content: "";
+} */
+
+.profile_sidebar_link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.profile_theme_toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.profile_theme_toggle:hover,
+:root[data-theme="light"] .profile_theme_toggle,
+:root[data-theme="dark"] .profile_theme_toggle[aria-pressed="true"] {
+  background: var(--sidebar-item-hover);
+  color: var(--accent);
+}
+
+.profile_theme_toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .profile_sidebar {
+    flex-basis: 50px;
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+  }
+
+  .profile_sidebar_link.active::before {
+    left: -0.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile_sidebar {
+    height: calc(100vh - 90px);
+  }
+
+  .profile_sidebar_navigation {
+    gap: 0.25rem;
+  }
+
+  .profile_sidebar_link,
+  .profile_theme_toggle {
+    width: 36px;
+    height: 36px;
+  }
+}

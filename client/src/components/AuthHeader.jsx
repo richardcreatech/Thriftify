@@ -15,7 +15,7 @@ function AuthHeader() {
         <p>Every interaction creates value</p>
       </div>
 
-      <Link to={isLoginPage ? "/onboarding" :"/"} style={{textDecoration: "none", color: "#000"}} id="auth_header_btn" className="auth-btn">
+      <Link to={isLoginPage ? "/onboarding" :"/"} style={{textDecoration: "none", color: "var(--app-text)"}} id="auth_header_btn" className="auth-btn">
         {isLoginPage ? "Sign Up" : "Sign In"}
       </Link>
     </header>

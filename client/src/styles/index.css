@@ -9,19 +9,71 @@
 }
 
 :root {
+  color-scheme: light;
   --logo-color: #25012b;
   --primary-color: #3b82f6;
-  --background-color: #ffffff;
-  --text-color: #111827;
+  --app-background: #f7f5f8;
+  --app-text: #201b24;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-subtle: #f3eff5;
+  --field-background: #ffffff;
+  --border: #e4dfe8;
+  --border-subtle: #eee9f0;
+  --text-muted: #6b6471;
+  --text-secondary: var(--text-muted);
+  --app-text-muted: var(--text-muted);
+  --text-faint: #857d8a;
+  --accent: #8a1db6;
+  --accent-hover: #72149b;
+  --accent-soft: #f3e7f8;
+  --sidebar-background: #ffffff;
+  --sidebar-item-background: #f3eff5;
+  --sidebar-item-hover: #ebe5ee;
+  --overlay: rgba(25, 16, 30, 0.48);
+  --surface-shadow: 0 16px 40px rgba(35, 18, 45, 0.12);
+  --sidebar-mobile-background: rgba(255, 255, 255, 0.92);
+  --scrollbar-track: #f3eff5;
+  --scrollbar-thumb: #b7adbf;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --logo-color: #f5f2f8;
+  --app-background: #000000;
+  --app-text: #f5f2f8;
+  --surface: #111114;
+  --surface-raised: #1c1c1e;
+  --surface-subtle: #17131d;
+  --field-background: #0e0c11;
+  --border: #39333f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-muted: #aaa3b0;
+  --text-secondary: var(--text-muted);
+  --app-text-muted: var(--text-muted);
+  --text-faint: #827b88;
+  --accent: #c000ff;
+  --accent-hover: #d147ff;
+  --accent-soft: rgba(192, 0, 255, 0.16);
+  --sidebar-background: #000000;
+  --sidebar-item-background: #151515;
+  --sidebar-item-hover: #202020;
+  --overlay: rgba(0, 0, 0, 0.72);
+  --surface-shadow: 0 18px 45px rgba(0, 0, 0, 0.36);
+  --sidebar-mobile-background: rgba(15, 15, 15, 0.9);
+  --scrollbar-track: #17131d;
+  --scrollbar-thumb: #5b456d;
 }
 
 body {
-  background-color: var(--background-color);
-  color: var(--text-color);
+  background-color: var(--app-background);
+  color: var(--app-text);
+  color-scheme: inherit;
 }
 
 #auth_main {
   height: 100vh;
+  background-color: var(--app-background);
   background-image: url("/pattern.png");
   background-repeat: repeat;
   background-size: 40px 40px;
