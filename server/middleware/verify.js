@@ -3,26 +3,23 @@ const jwt = require("jsonwebtoken");
 const verify = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  console.log("HEADER:", authHeader); // 👈 ADD
-
   if (!authHeader) {
     return res.status(401).json({ message: "No token provided" });
   }
 
   const token = authHeader.split(" ")[1];
 
-  console.log("TOKEN:", token); // 👈 ADD
-
   try {
     const decoded = jwt.verify(token, "thrift-hush");
 
-    console.log("DECODED:", decoded); // 👈 ADD
+    if (decoded.type !== "registration") {
+      return res.status(401).json({ message: "Invalid token." });
+    }
 
     req.user = decoded;
     next();
-  } catch (err) {
-    console.log("JWT ERROR:", err.message); // 👈 ADD
-    return res.status(401).json({ message: "Invalid food" });
+  } catch {
+    return res.status(401).json({ message: "Invalid token." });
   }
 };
 

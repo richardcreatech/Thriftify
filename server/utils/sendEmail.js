@@ -18,6 +18,13 @@ const emailTemplates = {
     "emails",
     "profile-update-verification.ejs"
   ),
+  "password-change-verification": path.join(
+    __dirname,
+    "..",
+    "templates",
+    "emails",
+    "password-change-verification.ejs"
+  ),
 };
 
 const transporter = nodemailer.createTransport({

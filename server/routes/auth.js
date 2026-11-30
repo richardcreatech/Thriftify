@@ -7,7 +7,11 @@ const { register_user, register } = require("../controller/registerUser");
 const { verifyOtp } = require("../controller/my_otp");
 const { verify } = require("../middleware/verify");
 const { set_a_password } = require("../controller/set_a_password");
-const { changePassword } = require("../controller/change_password");
+const {
+  requestPasswordChangeCode,
+  verifyPasswordChangeCode,
+  changePassword,
+} = require("../controller/change_password");
 const { set_name } = require("../controller/set_name");
 const { set_username } = require("../controller/set_username");
 const { uploadProfilePicture } = require("../controller/upload_profile");
@@ -20,6 +24,16 @@ const { upload } = require("../middleware/uploads");
 auth_routes.post("/register", register);
 auth_routes.post("/token", verify, verifyOtp);
 auth_routes.patch("/password", verify, set_a_password);
+auth_routes.post(
+  "/password/change/request-code",
+  authMiddle,
+  requestPasswordChangeCode
+);
+auth_routes.post(
+  "/password/change/verify-code",
+  authMiddle,
+  verifyPasswordChangeCode
+);
 auth_routes.patch("/password/change", authMiddle, changePassword);
 auth_routes.patch("/set_name", verify, set_name);
 auth_routes.patch("/set_user", verify, set_username);

@@ -19,8 +19,14 @@ const set_a_password = async (req, res) => {
     }
 
     // 2. Get authenticated user
+    if (req.user.type !== "registration") {
+      return res.status(403).json({
+        message: "Password creation is only available during account setup.",
+      });
+    }
+
     const result = await pool.query(
-      "SELECT id, is_verified FROM users WHERE id = $1",
+      "SELECT id, is_verified, password FROM users WHERE id = $1",
       [req.user.id]
     );
 
@@ -39,17 +45,31 @@ const set_a_password = async (req, res) => {
       });
     }
 
+    if (user.password) {
+      return res.status(409).json({
+        message: "A password already exists. Use the password change flow.",
+      });
+    }
+
     // 4. Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // 5. Save password in PostgreSQL
-    await pool.query(
+    const updateResult = await pool.query(
       `UPDATE users
        SET password = $1,
            updated_at = NOW()
-       WHERE id = $2`,
+       WHERE id = $2
+         AND (password IS NULL OR password = '')
+       RETURNING id`,
       [hashedPassword, user.id]
     );
+
+    if (updateResult.rowCount === 0) {
+      return res.status(409).json({
+        message: "A password already exists. Use the password change flow.",
+      });
+    }
 
     return res.status(200).json({
       success: true,

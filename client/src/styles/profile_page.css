@@ -121,6 +121,63 @@
   background: var(--surface);
 }
 
+.profile_security_steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 920px;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.profile_security_steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.profile_security_steps li span {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.profile_security_steps li.is_current {
+  color: var(--app-text);
+}
+
+.profile_security_steps li.is_current span {
+  border-color: #8a1db6;
+  background: #8a1db6;
+  color: #fff;
+}
+
+.profile_security_stage,
+.profile_security_form form {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile_security_stage h2,
+.profile_security_form form h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.profile_security_stage p,
+.profile_security_form form > p:not(.profile_security_hint) {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 .profile_security_form label {
   display: grid;
   gap: 0.45rem;
@@ -153,7 +210,61 @@
   font: inherit;
 }
 
+.profile_security_form form > button:not(.profile_security_resend),
+.profile_security_stage > button {
+  justify-self: start;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  background: #8a1db6;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile_security_password_field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.profile_security_password_field input {
+  width: auto;
+  min-width: 0;
+  flex: 1;
+}
+
+.profile_security_password_field button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0 0.75rem;
+  background: transparent;
+  color: var(--app-text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile_security_resend {
+  justify-self: start;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #8a1db6;
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile_security_resend:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .profile_security_form > button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.profile_security_form form > button:disabled,
+.profile_security_stage > button:disabled {
   cursor: wait;
   opacity: 0.65;
 }
@@ -660,6 +771,14 @@
 @media (max-width: 640px) {
   .profile_section_header {
     align-items: flex-start;
+  }
+
+  .profile_security_steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile_security_form {
+    padding: 1rem;
   }
 
   .profile_details_grid {
