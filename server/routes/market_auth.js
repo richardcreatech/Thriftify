@@ -7,6 +7,7 @@ const { authMiddle } = require("../middleware/authMiddle");
 const { getMarketplaces } = require("../controller/get_markets");
 const { delete_market } = require("../controller/delete_market");
 const { getMarketInfo } = require("../controller/get_market_info");
+const { getAllProducts } = require("../controller/get_all_products");
 const { createProduct } = require("../controller/createProduct");
 const { edit_product } = require("../controller/editProduct");
 const { delete_product } = require("../controller/deletProduct");
@@ -15,6 +16,7 @@ const {
 } = require("../controller/getMarketPerformance");
 
 market_routes.get("/get_market", authMiddle, getMarketplaces);
+market_routes.get("/all_products", authMiddle, getAllProducts);
 market_routes.post("/make", authMiddle,upload.single("logo"), create_a_market);
 market_routes.get("/market_info/:marketId", authMiddle, getMarketInfo);
 market_routes.get("/market_performance", authMiddle, get_market_performance);
