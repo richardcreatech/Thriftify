@@ -29,6 +29,19 @@ Thriftify addresses these challenges by providing a centralized platform with a 
 -  Save or favorite items (if implemented)
 -  Responsive design
 
+## Aggregate Product Catalogue API
+
+Authenticated clients can retrieve products from all marketplaces with one request:
+
+```http
+GET /market/all_products
+Authorization: Bearer <token>
+```
+
+The response contains the combined `products` array, `totalProducts`, and a
+`marketplaceCounts` array with each marketplace's ID, name, and product count.
+Products include their marketplace details and existing product information.
+
 ## 🛠️ Tech Stack
 
 ### Frontend

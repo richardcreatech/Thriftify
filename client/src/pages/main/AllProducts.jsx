@@ -108,7 +108,9 @@ function AllProducts() {
                 <h2>{product.name}</h2>
                 <p>{product.category}</p>
                 <div className="all-product-meta">
-                  <strong>Price: {product.price}</strong>
+                  <strong>
+                    ₦{Number(product.price).toLocaleString("en-NG")}
+                  </strong>
                   <span>{product.quantity} in stock</span>
                 </div>
               </div>
