@@ -384,19 +384,6 @@ function SingleMarket() {
 
   return (
     <section id="single_market_id">
-      <header className="products_page_header">
-        {marketProducts.length > 0 && (
-          <button
-            type="button"
-            className="add_product_button"
-            onClick={() => setShowCreateProduct(true)}
-          >
-            <FontAwesomeIcon icon={faPlus} />
-            <span>Add Product</span>
-          </button>
-        )}
-      </header>
-
       <section
         className="inventory_overview"
         aria-label="Inventory overview"
@@ -415,6 +402,20 @@ function SingleMarket() {
           <strong>{outOfStockProducts.length}</strong>
         </article>
       </section>
+
+      {isMarketplaceLoaded && (
+        <button
+          type="button"
+          className="add_product_fab"
+          onClick={() => setShowCreateProduct(true)}
+          aria-label="Add product"
+        >
+          <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
+          <span className="add_product_fab_tooltip" aria-hidden="true">
+            Add Product
+          </span>
+        </button>
+      )}
 
       {showCreateProduct && (
         <div className="modal_overlay">
