@@ -22,6 +22,7 @@
   padding: 16px 0;
   background: var(--sidebar-background);
   border-right: 1px solid var(--border-subtle);
+  box-shadow: none;
   /* background: #0b0b0b; */
   overflow-y: auto;
 }
@@ -76,6 +77,10 @@
   transition: all 0.25s ease;
 }
 
+#my_main_page .aside_link svg {
+  font-size: 1rem;
+}
+
 #my_main_page .logout_link {
   padding: 0;
   border: 0;
@@ -89,7 +94,7 @@
 }
 
 #my_main_page .logout_link:hover {
-  color: #b770ff;
+  color: var(--accent);
   background: var(--sidebar-item-hover);
 }
 
