@@ -1,6 +1,7 @@
 #profile_page {
   min-height: 100%;
   height: auto;
+  color: var(--app-text);
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
@@ -27,7 +28,7 @@
 
 .profile_section_header p {
   margin: 0;
-  color: #aaa3b0;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -37,7 +38,7 @@
   border: 0;
   border-radius: 8px;
   padding: 0.7rem 1rem;
-  background: #8a1db6;
+  background: var(--accent);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -48,26 +49,26 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--border);
 }
 
 .profile_details_grid > div {
   min-width: 0;
   padding: 1.1rem 1.25rem;
-  background: #111;
+  background: var(--surface);
 }
 
 .profile_details_grid dt {
   margin-bottom: 0.45rem;
-  color: #aaa3b0;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
 .profile_details_grid dd {
   overflow-wrap: anywhere;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .profile_details_grid .profile_detail_wide {
@@ -80,9 +81,9 @@
   align-items: center;
   gap: 1.25rem;
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--surface);
 }
 
 .profile_photo_panel > img {
@@ -102,12 +103,12 @@
 .profile_photo_panel p,
 .profile_security_notice p {
   margin: 0 0 1rem;
-  color: #aaa3b0;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
 .profile_security_notice > svg {
-  color: #df8cff;
+  color: var(--accent);
   font-size: 1.2rem;
 }
 
@@ -154,8 +155,8 @@
 }
 
 .profile_security_steps li.is_current span {
-  border-color: #8a1db6;
-  background: #8a1db6;
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -204,7 +205,7 @@
   border: 0;
   border-radius: 8px;
   padding: 0.7rem 1rem;
-  background: #8a1db6;
+  background: var(--accent);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -216,7 +217,7 @@
   border: 0;
   border-radius: 8px;
   padding: 0.7rem 1rem;
-  background: #8a1db6;
+  background: var(--accent);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -248,7 +249,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: #8a1db6;
+  color: var(--accent);
   cursor: pointer;
   font: inherit;
 }
@@ -278,15 +279,15 @@
 }
 
 #profile_page .verified {
-  background: #fff;
+  background: var(--surface);
   padding: 9px;
-  color: black;
+  color: var(--app-text);
 }
 
 #profile_page .verified {
   padding: 1.5rem;
 
-  background: #ffffff;
+  background: var(--surface);
   /* border-radius: 24px; */
 
   display: flex;
@@ -300,7 +301,7 @@
   font-size: rem;
   font-weight: 700;
   margin: 0;
-  color: #111;
+  color: var(--app-text);
 }
 
 #profile_page .verified small {
@@ -310,7 +311,7 @@
 
   width: fit-content;
 
-  color: #8a1db6;
+  color: var(--accent);
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -318,7 +319,7 @@
 #profile_page .verified p {
   margin-top: 0.5rem;
 
-  color: #555;
+  color: var(--text-muted);
   line-height: 1.7;
   font-size: 0.95rem;
 }
@@ -356,7 +357,8 @@
 
   border-radius: 8px;
 
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
 
   backdrop-filter: blur(18px);
 
@@ -368,11 +370,9 @@
 #profile_page article:hover {
   transform: translateY(-4px);
 
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent);
 
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.2),
-    0 0 25px rgba(220, 100, 255, 0.15);
+  box-shadow: var(--surface-shadow);
 }
 
 #profile_page .payment_card {
@@ -571,7 +571,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--border);
   font-size: 14px;
 }
 
@@ -580,12 +580,12 @@
 }
 
 #profile_page .payment_info__label {
-  color: #888;
+  color: var(--text-muted);
 }
 
 #profile_page .payment_info__value {
   font-weight: 500;
-  color: #111;
+  color: var(--app-text);
 }
 
 #profile_page .payment_info__value--verified {
@@ -597,18 +597,18 @@
   width: 380px;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid #ddd;
-  background: #ffffff27;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
   font-size: 14px;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--app-text);
   cursor: pointer;
   transition: background 0.15s;
 }
 
 #profile_page .payment_edit_btn:hover {
-  color: #000000;
-  background: #f5f5f5;
+  color: var(--app-text);
+  background: var(--surface-subtle);
 }
 
 .my_info {
@@ -623,13 +623,13 @@
 .my_info h2 {
   font-size: 1rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
 }
 
 .my_info h1 {
   font-size: 3rem;
   font-weight: 700;
-  color: white;
+  color: var(--app-text);
   margin-top: auto;
 }
 
@@ -651,7 +651,7 @@
   border: 0;
   border-radius: 8px;
   padding: 0.7rem 1rem;
-  background: #8a1db6;
+  background: var(--accent);
   color: #fff;
   font: inherit;
   cursor: pointer;
@@ -676,7 +676,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--overlay);
 }
 
 .profile_edit_dialog {
@@ -684,10 +684,10 @@
   max-height: min(90vh, 760px);
   overflow-y: auto;
   padding: 1.5rem;
-  border: 1px solid #39333d;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #17131d;
-  color: #fff;
+  background: var(--surface);
+  color: var(--app-text);
 }
 
 .profile_edit_dialog_header {
@@ -703,7 +703,7 @@
 
 .profile_edit_dialog_header p {
   margin: 0;
-  color: #c3bac9;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -711,7 +711,7 @@
   align-self: flex-start;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: var(--app-text);
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -724,18 +724,18 @@
 .profile_edit_dialog label {
   display: grid;
   gap: 0.45rem;
-  color: #eee8f2;
+  color: var(--app-text);
   font-size: 0.9rem;
 }
 
 .profile_edit_dialog input,
 .profile_edit_dialog textarea {
   width: 100%;
-  border: 1px solid #514859;
+  border: 1px solid var(--border);
   border-radius: 7px;
   padding: 0.7rem;
-  background: #0e0c11;
-  color: #fff;
+  background: var(--field-background);
+  color: var(--app-text);
   font: inherit;
 }
 
@@ -750,8 +750,9 @@
 }
 
 .profile_edit_actions .profile_edit_cancel {
-  border: 1px solid #514859;
-  background: transparent;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--app-text);
 }
 
 .profile_edit_resend {

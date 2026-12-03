@@ -1,15 +1,15 @@
 /* My-Market products page — dark purple / neon styling */
 
 #single_market_id {
-  --page-bg: #000;
-  --panel-bg: #111;
-  --panel-bg-2: #19161d;
-  --panel-border: #49434f;
-  --purple: #923cff;
-  --purple-bright: #b36bff;
-  --purple-soft: #eadbfa;
-  --text-main: #fff;
-  --text-muted: #d0cbd5;
+  --page-bg: var(--app-background);
+  --panel-bg: var(--surface);
+  --panel-bg-2: var(--surface-subtle);
+  --panel-border: var(--border);
+  --purple: var(--accent);
+  --purple-bright: var(--accent-hover);
+  --purple-soft: var(--accent-soft);
+  --text-main: var(--app-text);
+  --text-muted: var(--app-text-muted);
   --teal: #22e6ba;
   box-sizing: border-box;
   min-height: 100vh;
@@ -1802,80 +1802,80 @@
 }
 
 #single_market_id .product_drawer {
-  color: #faf6ff;
-  background: #1b1624;
-  box-shadow: -10px 0 30px rgb(0 0 0 / 34%);
+  color: var(--app-text);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
 }
 
 #single_market_id .product_drawer_header,
 #single_market_id .product_drawer_footer {
-  background: #1b1624;
-  border-color: #40344f;
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 #single_market_id .product_drawer_header > span,
 #single_market_id .drawer_field span,
 #single_market_id .drawer_description p {
-  color: #bdb1cc;
+  color: var(--text-muted);
 }
 
 #single_market_id .drawer_close {
-  color: #f0e8f7;
-  background: #2b2235;
-  border-color: #493957;
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
 }
 
 #single_market_id .drawer_close:hover {
-  background: #40304e;
+  background: var(--sidebar-item-hover);
 }
 
 #single_market_id .drawer_product_image {
-  background: #111;
+  background: var(--surface-subtle);
   border-radius: 7px;
 }
 
 #single_market_id .drawer_product_image .product_image_placeholder {
   height: 100%;
   min-height: 0;
-  color: #77727f;
+  color: var(--text-muted);
 }
 
 #single_market_id .drawer_category {
-  color: #edd7ff;
-  background: #39264b;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 #single_market_id .drawer_product_info h2,
 #single_market_id .drawer_description h3 {
-  color: #f5f2fa;
+  color: var(--app-text);
 }
 
 #single_market_id .drawer_price {
-  color: #d6a7f2;
+  color: var(--accent);
 }
 
 #single_market_id .drawer_divider {
-  background: #40344f;
+  background: var(--border);
 }
 
 #single_market_id .drawer_edit_button {
-  color: #f0ddff;
-  background: #2b2235;
-  border-color: #554064;
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
 }
 
 #single_market_id .drawer_edit_button:hover {
-  background: #40304e;
+  background: var(--sidebar-item-hover);
 }
 
 #single_market_id .drawer_done_button {
   color: #fff;
-  background: #8240b7;
-  border-color: #a15bd2;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 #single_market_id .drawer_done_button:hover {
-  background: #9850cc;
+  background: var(--accent-hover);
 }
 
 @media (max-width: 1100px) {
@@ -2032,11 +2032,11 @@
 }
 
 #single_market_id .products_page_header h1 {
-  color: #f8f5fb;
+  color: var(--text-main);
 }
 
 #single_market_id .products_eyebrow {
-  color: #c4a4e6;
+  color: var(--purple-bright);
 }
 
 #single_market_id .products_page_header .add_product_button {
@@ -2070,7 +2070,7 @@
 #single_market_id .products_filter_sidebar {
   min-width: 0;
   padding: 0 20px 10px 0;
-  border-right: 1px solid #342e3a;
+  border-right: 1px solid var(--panel-border);
 }
 
 #single_market_id .filter_sidebar_heading {
@@ -2085,19 +2085,19 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #f5f0f8;
+  color: var(--text-main);
   font-size: 14px;
   font-weight: 650;
 }
 
 #single_market_id .filter_sidebar_heading h3 svg {
-  color: #c9a7e9;
+  color: var(--purple-bright);
   font-size: 12px;
 }
 
 #single_market_id .filter_sidebar_heading button {
   padding: 4px 0;
-  color: #c9a7e9;
+  color: var(--purple-bright);
   background: transparent;
   border: 0;
   font: inherit;
@@ -2115,7 +2115,7 @@
   margin: 0;
   padding: 17px 0;
   border: 0;
-  border-top: 1px solid #342e3a;
+  border-top: 1px solid var(--panel-border);
 }
 
 #single_market_id .product_filter_group legend,
@@ -2124,7 +2124,7 @@
   width: 100%;
   margin: 0 0 11px;
   padding: 0;
-  color: #d7d1dc;
+  color: var(--text-main);
   font-size: 12px;
   font-weight: 600;
 }
@@ -2141,7 +2141,7 @@
   gap: 9px;
   min-height: 34px;
   padding: 0 9px;
-  color: #c7c0ce;
+  color: var(--text-muted);
   border-color: transparent;
   border-radius: 5px;
   font-size: 12px;
@@ -2155,14 +2155,14 @@
   height: 14px;
   flex: 0 0 14px;
   place-items: center;
-  background: #17131b;
-  border: 1px solid #554d5d;
+  background: var(--field-background);
+  border: 1px solid var(--panel-border);
   border-radius: 3px;
 }
 
 #single_market_id .active_category .category_filter_check {
-  background: #8b43bc;
-  border-color: #b57bd9;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 #single_market_id .active_category .category_filter_check::after {
@@ -2181,14 +2181,14 @@
 }
 
 #single_market_id .product_category_filters button:hover {
-  color: #fff;
-  background: #1d1823;
+  color: var(--text-main);
+  background: var(--panel-bg-2);
   border-color: transparent;
 }
 
 #single_market_id .product_category_filters button.active_category {
-  color: #f3e5ff;
-  background: #2b1d39;
+  color: var(--text-main);
+  background: var(--accent-soft);
   border-color: transparent;
 }
 
@@ -2202,7 +2202,7 @@
 #single_market_id .product_price_range label {
   display: grid;
   gap: 6px;
-  color: #a9a1b1;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
@@ -2211,22 +2211,22 @@
   min-width: 0;
   height: 36px;
   padding: 0 8px;
-  color: #f8f5fb;
-  background: #111;
-  border: 1px solid #403a47;
+  color: var(--text-main);
+  background: var(--field-background);
+  border: 1px solid var(--panel-border);
   border-radius: 5px;
   font: inherit;
   font-size: 12px;
 }
 
 #single_market_id .product_price_range input:focus {
-  border-color: #a86bd7;
+  border-color: var(--purple-bright);
   outline: none;
 }
 
 #single_market_id .price_range_separator {
   padding-bottom: 10px;
-  color: #89818f;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -2235,7 +2235,7 @@
   min-width: 0;
   align-items: center;
   gap: 8px;
-  color: #bdb5c4;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -2244,9 +2244,9 @@
   min-width: 145px;
   height: 40px;
   padding: 0 28px 0 10px;
-  color: #f3eff6;
-  background: #111;
-  border: 1px solid #403a47;
+  color: var(--text-main);
+  background: var(--field-background);
+  border: 1px solid var(--panel-border);
   border-radius: 5px;
   font: inherit;
   font-size: 11px;
@@ -2287,7 +2287,7 @@
   align-items: center;
   gap: 7px;
   padding: 0 11px;
-  color: #bfb8c8;
+  color: var(--text-muted);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 5px;
@@ -2299,36 +2299,36 @@
 }
 
 #single_market_id .inventory_status_tabs button:hover {
-  color: #f8f4fb;
-  background: #19151e;
+  color: var(--text-main);
+  background: var(--panel-bg-2);
 }
 
 #single_market_id .inventory_status_tabs button.selected {
-  color: #f2e5ff;
-  background: #2b1d39;
-  border-color: #583d70;
+  color: var(--text-main);
+  background: var(--accent-soft);
+  border-color: var(--panel-border);
 }
 
 #single_market_id .inventory_status_tabs button span {
-  color: #a49baa;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
 #single_market_id .inventory_status_tabs button.selected span {
-  color: #d8b8f5;
+  color: var(--purple-bright);
 }
 
 #single_market_id .product_toolbar .my_search {
   flex: 0 1 230px;
   min-height: 40px;
   padding: 0 11px;
-  border-color: #403a47;
+  border-color: var(--panel-border);
   border-radius: 6px;
-  background: #111;
+  background: var(--field-background);
 }
 
 #single_market_id .product_toolbar .my_search svg {
-  color: #aaa1b2;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -2338,7 +2338,7 @@
 
 #single_market_id .products_result_count {
   margin: 0 0 12px;
-  color: #9e96a7;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -2364,14 +2364,14 @@
 }
 
 #single_market_id .my_product {
-  border: 1px solid #342e3a;
+  border: 1px solid var(--panel-border);
   border-radius: 9px;
-  background: #111;
+  background: var(--surface);
   transition: border-color 0.18s, transform 0.18s;
 }
 
 #single_market_id .my_product:hover {
-  border-color: #705287;
+  border-color: var(--purple-bright);
   transform: translateY(-2px);
 }
 
@@ -2383,7 +2383,7 @@
 
 #single_market_id .product_card_category {
   overflow: hidden;
-  color: #b596ce;
+  color: var(--purple-bright);
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2394,7 +2394,7 @@
   min-height: 36px;
   overflow: hidden;
   margin: 0;
-  color: #f4eff7;
+  color: var(--text-main);
   font-size: 12px;
   font-weight: 580;
   line-height: 1.5;
@@ -2411,7 +2411,7 @@
 }
 
 #single_market_id .product_card_footer strong {
-  color: #fff;
+  color: var(--text-main);
   font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
@@ -2419,7 +2419,7 @@
 
 #single_market_id .product_card_footer > span {
   overflow: hidden;
-  color: #a9a1b1;
+  color: var(--text-muted);
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2442,9 +2442,9 @@
   height: 88px;
   place-items: center;
   margin-bottom: 23px;
-  color: #d8b8f2;
-  background: #241a2e;
-  border: 1px solid #473456;
+  color: var(--purple-bright);
+  background: var(--accent-soft);
+  border: 1px solid var(--panel-border);
   border-radius: 24px;
 }
 
@@ -2459,14 +2459,14 @@
   right: -5px;
   width: 20px;
   height: 20px;
-  background: #a66bd5;
-  border: 4px solid #09070c;
+  background: var(--accent);
+  border: 4px solid var(--app-background);
   border-radius: 50%;
 }
 
 #single_market_id .products_empty_eyebrow {
   margin: 0 0 9px;
-  color: #c69be8;
+  color: var(--purple-bright);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -2476,7 +2476,7 @@
 #single_market_id .products_first_item_state h3 {
   max-width: 450px;
   margin: 0;
-  color: #f8f4fb;
+  color: var(--text-main);
   font-size: clamp(21px, 2.4vw, 27px);
   font-weight: 620;
   letter-spacing: -0.035em;
@@ -2486,7 +2486,7 @@
 #single_market_id .products_empty_description {
   max-width: 390px;
   margin: 11px 0 23px;
-  color: #b4acbc;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.65;
 }
@@ -2507,23 +2507,23 @@
 
 #single_market_id .products_no_results h3 {
   margin: 0;
-  color: #f5f0f8;
+  color: var(--text-main);
   font-size: 18px;
   font-weight: 600;
 }
 
 #single_market_id .products_no_results p {
   margin: 8px 0 16px;
-  color: #aaa2b2;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 #single_market_id .products_no_results button {
   min-height: 35px;
   padding: 0 12px;
-  color: #e4c9fa;
+  color: var(--purple-bright);
   background: transparent;
-  border: 1px solid #604775;
+  border: 1px solid var(--panel-border);
   border-radius: 5px;
   font: inherit;
   font-size: 11px;
@@ -2531,14 +2531,14 @@
 }
 
 #single_market_id .products_no_results button:hover {
-  color: #fff;
-  background: #2b1d39;
+  color: var(--text-main);
+  background: var(--accent-soft);
 }
 
 #single_market_id .products_loading_state {
   margin: 0;
   padding: 32px 0;
-  color: #b4acbc;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -2585,7 +2585,7 @@
   #single_market_id .products_filter_sidebar {
     padding: 0 0 12px;
     border-right: 0;
-    border-bottom: 1px solid #342e3a;
+    border-bottom: 1px solid var(--panel-border);
   }
 
   #single_market_id .product_filter_group {
@@ -2679,41 +2679,41 @@
 }
 
 #single_market_id :is(button, input, select, textarea):focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 #single_market_id .create_product_modal,
 #single_market_id .edit_product_modal,
 #single_market_id .delete_modal {
-  border-color: #756d80;
-  background: #111;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
 }
 
 #single_market_id .modal_header,
 #single_market_id .edit_headers {
-  border-color: #4a4550;
+  border-color: var(--border);
 }
 
 #single_market_id .modal_header h2,
 #single_market_id .preview_details h2,
 #single_market_id .delete_modal h2 {
-  color: #fff;
+  color: var(--app-text);
 }
 
 #single_market_id .modal_header > button,
 #single_market_id .close_modal {
-  color: #fff;
-  background: #1b1820;
-  border-color: #8c8494;
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
 }
 
 #single_market_id .modal_header > button:hover,
 #single_market_id .close_modal:hover {
-  color: #fff;
-  background: #332342;
-  border-color: #fff;
+  color: var(--app-text);
+  background: var(--sidebar-item-hover);
+  border-color: var(--accent);
 }
 
 #single_market_id .create_product_modal form > input:not([type="file"]),
@@ -2722,9 +2722,9 @@
 #single_market_id .details_section select,
 #single_market_id .create_product_modal textarea,
 #single_market_id .create_product_modal select {
-  color: #fff;
-  background: #080808;
-  border-color: #716a79;
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
 }
 
 #single_market_id .create_product_modal form > input:not([type="file"]):focus,
@@ -2733,44 +2733,44 @@
 #single_market_id .details_section select:focus,
 #single_market_id .create_product_modal textarea:focus,
 #single_market_id .create_product_modal select:focus {
-  border-color: #c28bff;
-  box-shadow: 0 0 0 2px rgba(194, 139, 255, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 #single_market_id .create_product_modal form > label,
 #single_market_id .details_section > label,
 #single_market_id .create_product_modal form > h4 {
-  color: #f0eaf5;
+  color: var(--app-text);
 }
 
 #single_market_id .category_pill {
-  color: #eee8f3;
-  background: #19161d;
-  border-color: #81798a;
+  color: var(--app-text);
+  background: var(--surface-subtle);
+  border-color: var(--border);
 }
 
 #single_market_id .category_pill:hover {
-  border-color: #fff;
+  border-color: var(--accent);
 }
 
 #single_market_id .category_pill.active {
   color: #fff;
-  background: #923cff;
-  border-color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 #single_market_id .submit_product,
 #single_market_id .save_changes {
   color: #fff;
-  background: #923cff;
-  border-color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
   box-shadow: none;
 }
 
 #single_market_id .submit_product:hover,
 #single_market_id .save_changes:hover {
-  background: #a855ff;
-  border-color: #fff;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
   box-shadow: none;
 }
 
@@ -2778,17 +2778,17 @@
   width: min(940px, 100%);
   max-height: min(88dvh, 780px);
   overflow: hidden;
-  border: 1px solid #51485d;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #101012;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
 }
 
 #single_market_id .product_preview {
   gap: 16px;
   padding: 24px;
-  background: #151419;
-  border-color: #37323d;
+  background: var(--surface-subtle);
+  border-color: var(--border);
 }
 
 #single_market_id .preview_img {
@@ -2809,28 +2809,28 @@
 
 #single_market_id .preview_details h3 {
   margin-bottom: 10px;
-  color: #d3a6ff;
+  color: var(--accent);
   font-size: 20px;
 }
 
 #single_market_id .preview_details p {
   margin-bottom: 10px;
-  color: #d0cbd5;
+  color: var(--text-muted);
 }
 
 #single_market_id .preview_category {
   padding: 5px 9px;
-  border-color: #62566e;
+  border-color: var(--border);
   border-radius: 6px;
-  color: #eee5f7;
-  background: #211b29;
+  color: var(--app-text);
+  background: var(--accent-soft);
 }
 
 #single_market_id .edit_panel {
   max-height: min(88dvh, 780px);
   overflow-y: auto;
   padding: 26px;
-  scrollbar-color: #64536f #17151a;
+  scrollbar-color: var(--text-faint) var(--surface-subtle);
   scrollbar-width: thin;
 }
 
@@ -2838,14 +2838,14 @@
   gap: 8px;
   margin: 0 0 20px;
   padding: 0;
-  border-bottom: 1px solid #413a48;
+  border-bottom: 1px solid var(--border);
 }
 
 #single_market_id .edit_headers button {
   position: relative;
   min-height: 40px;
   padding: 0 12px 10px;
-  color: #c7c1ce;
+  color: var(--text-muted);
   background: transparent;
   border: 0;
   font: inherit;
@@ -2856,7 +2856,7 @@
 
 #single_market_id .edit_headers button:hover,
 #single_market_id .edit_headers button.active_tab {
-  color: #fff;
+  color: var(--app-text);
 }
 
 #single_market_id .edit_headers button.active_tab::after {
@@ -2865,7 +2865,7 @@
   bottom: -1px;
   left: 8px;
   height: 2px;
-  background: #b36bff;
+  background: var(--accent);
   content: "";
 }
 
@@ -2875,7 +2875,7 @@
 
 #single_market_id .details_section > label {
   margin: 6px 0 0;
-  color: #e8e2ed;
+  color: var(--app-text);
   font-size: 12px;
   font-weight: 550;
 }
@@ -2887,9 +2887,9 @@
   min-height: 42px;
   margin: 0;
   padding: 10px 12px;
-  color: #fff;
-  background: #09090a;
-  border: 1px solid #514a59;
+  color: var(--app-text);
+  background: var(--field-background);
+  border: 1px solid var(--border);
   border-radius: 7px;
   font: inherit;
   font-size: 13px;
@@ -2903,8 +2903,8 @@
 #single_market_id .details_section > input:focus,
 #single_market_id .details_section textarea:focus,
 #single_market_id .details_section select:focus {
-  border-color: #bd82f2;
-  box-shadow: 0 0 0 2px rgba(179, 107, 255, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 #single_market_id .details_section .category_pills {
@@ -2941,11 +2941,11 @@
 #single_market_id .delete_modal {
   width: min(420px, 100%);
   padding: 28px;
-  border: 1px solid #51485d;
+  border: 1px solid var(--border);
   border-radius: 13px;
-  background: #101012;
+  background: var(--surface);
   text-align: left;
-  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.72);
+  box-shadow: var(--surface-shadow);
 }
 
 #single_market_id .delete_modal_icon {
@@ -2954,15 +2954,15 @@
   height: 42px;
   margin-bottom: 18px;
   place-items: center;
-  color: #ff9aa6;
-  background: #321b22;
-  border: 1px solid #75404c;
+  color: #b42318;
+  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(180, 35, 24, 0.25);
   border-radius: 9px;
 }
 
 #single_market_id .delete_modal h2 {
   margin: 0 0 9px;
-  color: #fff;
+  color: var(--app-text);
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -2970,20 +2970,20 @@
 
 #single_market_id .delete_modal p {
   margin: 0;
-  color: #c5bfca;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
 #single_market_id .delete_modal strong {
-  color: #fff;
+  color: var(--app-text);
   overflow-wrap: anywhere;
 }
 
 #single_market_id .delete_warning {
   display: block;
   margin-top: 6px;
-  color: #9e96a5;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -2997,10 +2997,10 @@
   min-width: 90px;
   min-height: 38px;
   padding: 0 13px;
-  border: 1px solid #514a59;
+  border: 1px solid var(--border);
   border-radius: 7px;
-  color: #e6e0ea;
-  background: #1b191e;
+  color: var(--app-text);
+  background: var(--surface-subtle);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -3009,19 +3009,19 @@
 }
 
 #single_market_id .delete_buttons button:hover {
-  background: #2a2630;
-  border-color: #82768c;
+  background: var(--sidebar-item-hover);
+  border-color: var(--accent);
 }
 
 #single_market_id .delete_buttons .delete_btn {
   color: #fff;
-  background: #9a3144;
-  border-color: #d05d71;
+  background: #b42318;
+  border-color: #b42318;
 }
 
 #single_market_id .delete_buttons .delete_btn:hover {
-  background: #b63850;
-  border-color: #f08a9a;
+  background: #8f1d14;
+  border-color: #8f1d14;
 }
 
 @media (max-width: 760px) {
@@ -3101,8 +3101,8 @@
   flex: 0 0 auto;
   gap: 3px;
   padding: 4px;
-  background: #121015;
-  border: 1px solid #302b35;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   border-radius: 7px;
 }
 
@@ -3113,8 +3113,8 @@
 }
 
 #single_market_id .inventory_status_tabs button.selected {
-  background: #31213f;
-  border-color: #59406d;
+  background: var(--accent-soft);
+  border-color: var(--border);
 }
 
 #single_market_id .product_toolbar_actions {
@@ -3162,7 +3162,7 @@
 #single_market_id #all_my_products .my_product > .product_image_button {
   aspect-ratio: 0.88 / 1;
   border-radius: 2px;
-  background: #17141a;
+  background: var(--surface-subtle);
 }
 
 #single_market_id #all_my_products .my_product--feature > .product_image_button {
@@ -3179,14 +3179,14 @@
 }
 
 #single_market_id #all_my_products .product_card_category {
-  color: #b596ce;
+  color: var(--purple-bright);
   font-size: 10px;
   letter-spacing: 0.025em;
 }
 
 #single_market_id #all_my_products .product_card_info h3 {
   min-height: 0;
-  color: #f5f1f7;
+  color: var(--text-main);
   font-size: 13px;
   font-weight: 560;
   line-height: 1.4;
@@ -3299,16 +3299,14 @@
   height: 40px;
   place-items: center;
   padding: 0;
-  color: #fff;
-  background: #8052ad;
-  border: 1px solid #9770bb;
+  color: var(--app-text);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 3px 9px rgb(0 0 0 / 20%);
   cursor: pointer;
   transition:
-    transform 150ms ease,
-    box-shadow 150ms ease,
-    background-color 150ms ease;
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 #single_market_id .add_product_fab svg {
@@ -3316,18 +3314,22 @@
 }
 
 #single_market_id .add_product_fab:hover {
-  background: #8b5bb8;
-  box-shadow: 0 4px 11px rgb(0 0 0 / 24%);
-  transform: translateY(-2px);
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+#single_market_id .add_product_fab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 #single_market_id .add_product_fab_tooltip {
   position: absolute;
   right: calc(100% + 11px);
   padding: 8px 11px;
-  color: #f8f4fb;
-  background: #211a28;
-  border: 1px solid #493a56;
+  color: var(--app-text);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 11px;
   font-weight: 600;

@@ -1,9 +1,9 @@
 .all-products-page {
-  --catalogue-panel: var(--sidebar-background, #111);
-  --catalogue-border: var(--sidebar-item-hover, #39333f);
-  --catalogue-accent: var(--accent, #923cff);
+  --catalogue-panel: var(--surface);
+  --catalogue-border: var(--border);
+  --catalogue-accent: var(--accent);
   min-height: 100%;
-  color: var(--app-text, #fff);
+  color: var(--app-text);
 }
 
 .all-products-header {
@@ -100,7 +100,7 @@
   width: 100%;
   aspect-ratio: 1.4 / 1;
   object-fit: cover;
-  background: #21143e;
+  background: var(--accent-soft);
 }
 
 .all-product-details {

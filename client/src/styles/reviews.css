@@ -10,7 +10,7 @@
 
   padding-bottom: 15rem;
  height: 100vh;
-  color: white;
+  color: var(--app-text);
 }
 
 #reviews_header {
@@ -29,11 +29,11 @@
   display: flex;
   gap: 0.8rem;
   list-style: none;
-  color: #888;
+  color: var(--text-muted);
 }
 
 #reviews_header li:last-child {
-  color: #a855f7;
+  color: var(--accent);
 }
 
 #my_product {
@@ -68,7 +68,7 @@
 
 #product_rating_number {
   font-size: 2rem;
-  color: #fff;
+  color: var(--app-text);
 }
 
 #product-rating-stars {
@@ -91,17 +91,18 @@
 }
 
 #delete_reviews {
-  background: #9333ea;
+  background: var(--accent);
   color: white;
 }
 
 #remove_product {
-  background: #2525256a;
-  color: white;
+  background: var(--surface-subtle);
+  color: var(--app-text);
 }
 
 #review_overview {
-  background: #1b1b1d40;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px;
 }
@@ -115,18 +116,18 @@
 }
 
 #review_overview select {
-  background: #25252536;
-  color: white;
-  border: solid 0.25px;
+  background: var(--field-background);
+  color: var(--app-text);
+  border: 1px solid var(--border);
   padding: 2px 5px;
   margin-inline: 2rem;
   border-radius: 10px;
 }
 
 .a_review {
-  background: #17171737;
+  background: var(--surface);
 
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--border);
 
   border-radius: 16px;
 
@@ -138,7 +139,7 @@
 }
 
 .a_review:hover {
-  border-color: #9333ea;
+  border-color: var(--accent);
 
   transform: translateY(-3px);
 }
@@ -170,15 +171,15 @@
 }
 
 .a_review p {
-  color: #bdbdbd;
+  color: var(--text-muted);
 
   line-height: 1.7;
 }
 
 #rating_summary {
   /* background: #1b1b1d; */
-  background: #1b1b1d45;
-  border: solid 0.25px #85858528;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 1px;
 
   padding: 1.5rem;

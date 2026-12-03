@@ -13,8 +13,34 @@
 }
 
 #auth_main {
+  color-scheme: light;
+  --logo-color: #25012b;
+  --app-background: #f7f5f8;
+  --app-text: #201b24;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-subtle: #f3eff5;
+  --field-background: #ffffff;
+  --border: #e4dfe8;
+  --border-subtle: #eee9f0;
+  --text-muted: #6b6471;
+  --text-secondary: #6b6471;
+  --app-text-muted: #6b6471;
+  --text-faint: #857d8a;
+  --accent: #8a1db6;
+  --accent-hover: #72149b;
+  --accent-soft: #f3e7f8;
+  --overlay: rgba(25, 16, 30, 0.48);
+  --surface-shadow: 0 16px 40px rgba(35, 18, 45, 0.12);
   color: var(--app-text);
   background-color: var(--app-background);
+}
+
+#auth_main .notification {
+  color: #201b24;
+  background: #fff;
+  border-color: rgba(10, 9, 10, 0.65);
+  box-shadow: none;
 }
 
 :root[data-theme="light"] #my_main_page #main_content :is(
@@ -285,58 +311,6 @@
   border-color: var(--border);
 }
 
-:root[data-theme="dark"] #auth_main .login-card,
-:root[data-theme="dark"] #onboarding_box {
-  color: var(--app-text);
-  background: var(--surface);
-  border-color: var(--border);
-  box-shadow: var(--surface-shadow);
-}
-
-:root[data-theme="dark"] #auth_main .login-title,
-:root[data-theme="dark"] #onboarding_box .form_header h1,
-:root[data-theme="dark"] #onboarding_box #set_avatar h2 {
-  color: var(--app-text);
-}
-
-:root[data-theme="dark"] #auth_main .login-subtitle,
-:root[data-theme="dark"] #onboarding_box .form_header p,
-:root[data-theme="dark"] #onboarding_box .input_group label,
-:root[data-theme="dark"] #onboarding_box .input_group small,
-:root[data-theme="dark"] #onboarding_box .verification_footer {
-  color: var(--text-muted);
-}
-
-:root[data-theme="dark"] #auth_main .login-input,
-:root[data-theme="dark"] #onboarding_box .input_group input,
-:root[data-theme="dark"] #onboarding_box .otp_inputs input {
-  color: var(--app-text);
-  background: var(--field-background);
-  border-color: var(--border);
-}
-
-:root[data-theme="dark"] #auth_main .login-input:focus,
-:root[data-theme="dark"] #onboarding_box .otp_inputs input:focus {
-  background: var(--surface-subtle);
-}
-
-:root[data-theme="dark"] #onboarding_box #profile_pic_preview {
-  background: var(--surface-subtle);
-  border-color: var(--border);
-}
-
-:root[data-theme="dark"] #onboarding_box #profile_pic_preview p {
-  color: var(--text-muted);
-  background: var(--surface);
-  border-color: var(--border);
-}
-
-:root[data-theme="dark"] #onboarding_box #profile_creation_pg > #set_avatar > button:not(#snap_me) {
-  color: var(--app-text);
-  background: var(--surface-subtle);
-  border-color: var(--border);
-}
-
 :root[data-theme="dark"] #all_orders article,
 :root[data-theme="dark"] #main_content :is(.marketplace-modal, .market-modal, .product_drawer) {
   color: var(--app-text);
@@ -372,4 +346,105 @@
   background: var(--surface);
   border-color: var(--border);
   box-shadow: var(--surface-shadow);
+}
+
+#my_main_page #main_content .market-modal-overlay {
+  background: var(--overlay);
+}
+
+#my_main_page #main_content .market-modal {
+  color: var(--app-text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+#my_main_page #main_content .market-modal .market-modal-icon {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+#my_main_page #main_content .market-modal .market-modal-close {
+  color: var(--text-muted);
+}
+
+#my_main_page #main_content .market-modal .market-modal-close:hover {
+  color: var(--app-text);
+  background: var(--surface-subtle);
+}
+
+#my_main_page #main_content .market-modal :is(h2, label) {
+  color: var(--app-text);
+}
+
+#my_main_page #main_content .market-modal :is(
+    p,
+    .optional-label,
+    .market-field-hint,
+    .market-upload-copy span,
+    .market-upload-copy small,
+    .market-image-selected
+  ) {
+  color: var(--text-muted);
+}
+
+#my_main_page #main_content .market-modal :is(input:not([type="file"]), textarea) {
+  color: var(--app-text);
+  background: var(--field-background);
+  border-color: var(--border);
+}
+
+#my_main_page #main_content .market-modal :is(input, textarea)::placeholder {
+  color: var(--text-faint);
+}
+
+#my_main_page #main_content .market-modal :is(input, textarea):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#my_main_page #main_content .market-modal .market-money-input,
+#my_main_page #main_content .market-modal .market-image-upload {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+#my_main_page #main_content .market-modal .market-money-input > span,
+#my_main_page #main_content .market-modal .market-upload-icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+#my_main_page #main_content .market-modal .market-upload-copy strong {
+  color: var(--app-text);
+}
+
+#my_main_page #main_content .market-modal .market-modal-footer {
+  border-color: var(--border);
+}
+
+#my_main_page #main_content .market-modal .market-cancel-btn {
+  color: var(--app-text);
+}
+
+#my_main_page #main_content .market-modal .market-cancel-btn:hover:not(:disabled) {
+  color: var(--app-text);
+  background: var(--surface-subtle);
+}
+
+#my_main_page #main_content .market-modal .market-create-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#my_main_page #main_content .market-modal .market-create-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+#my_main_page #main_content .market-modal .market-image-upload:hover {
+  background: var(--surface-raised);
+  border-color: var(--accent);
 }
