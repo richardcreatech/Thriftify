@@ -777,17 +777,9 @@ function SingleMarket() {
                   aria-label="Filter by inventory status"
                 >
                   {[
-                    { label: "All", value: "all", count: marketProducts.length },
-                    {
-                      label: "In Stock",
-                      value: "available",
-                      count: availableProducts.length,
-                    },
-                    {
-                      label: "Out of Stock",
-                      value: "out",
-                      count: outOfStockProducts.length,
-                    },
+                    { label: "All", value: "all" },
+                    { label: "In Stock", value: "available" },
+                    { label: "Out of Stock", value: "out" },
                   ].map((option) => (
                     <button
                       type="button"
@@ -799,7 +791,6 @@ function SingleMarket() {
                       onClick={() => setAvailabilityFilter(option.value)}
                     >
                       {option.label}
-                      <span>{option.count}</span>
                     </button>
                   ))}
                 </div>
