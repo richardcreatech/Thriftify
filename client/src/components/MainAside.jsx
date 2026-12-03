@@ -35,9 +35,9 @@ function MainAside() {
         <Link to="/main" className="aside_link" aria-label="Marketplaces" title="Marketplaces">
           <FontAwesomeIcon icon={faShop} />
         </Link>
-         <Link to="/main/products" className="aside_link" aria-label="All products" title="All products">
+        {/* <Link to="/main/products" className="aside_link" aria-label="All products" title="All products">
           <FontAwesomeIcon icon={faBoxOpen} />
-        </Link> 
+        </Link> */}
         <Link to="/main/performance" className="aside_link" aria-label="Performance" title="Performance">
           <FontAwesomeIcon icon={faTv} />
         </Link>
