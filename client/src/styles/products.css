@@ -3389,9 +3389,9 @@
   display: flex;
   flex-direction: column;
   width: min(100%, 620px);
-  max-height: min(88dvh, 820px);
+  max-height: min(92dvh, 820px);
   overflow: hidden;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--app-text);
@@ -3401,8 +3401,8 @@
 
 #single_market_id .create_product_modal .modal_header {
   align-items: flex-start;
-  margin: 0 0 18px;
-  padding: 0 0 16px;
+  margin: 0 0 13px;
+  padding: 0 0 12px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -3438,8 +3438,8 @@
 }
 
 #single_market_id .create_product_modal .modal_header > button {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 6px;
   font-size: 15px;
 }
@@ -3457,24 +3457,24 @@
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
   overflow-y: auto;
-  padding-bottom: 14px;
+  padding-bottom: 10px;
 }
 
 #single_market_id .create_product_upload {
   display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
+  grid-template-columns: 100px minmax(0, 1fr);
   align-items: center;
-  gap: 15px;
-  padding-bottom: 17px;
+  gap: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 #single_market_id .create_product_image_picker {
   position: relative;
-  width: 116px;
-  height: 90px;
+  width: 100px;
+  height: 76px;
 }
 
 #single_market_id .create_product_file_input {
@@ -3587,7 +3587,19 @@
 #single_market_id .create_product_section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
+}
+
+#single_market_id .create_product_section--about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  column-gap: 14px;
+  row-gap: 8px;
+}
+
+#single_market_id .create_product_section--about .create_product_section_heading {
+  grid-column: 1 / -1;
 }
 
 #single_market_id .create_product_section_heading {
@@ -3620,7 +3632,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   color: var(--app-text);
   font-size: 11px;
   font-weight: 600;
@@ -3629,12 +3641,12 @@
 #single_market_id .create_product_field_grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 #single_market_id .create_product_modal .create_product_field :is(input, select, textarea) {
   width: 100%;
-  min-height: 41px;
+  min-height: 40px;
   margin: 0;
   padding: 9px 11px;
   border: 1px solid var(--border);
@@ -3659,20 +3671,20 @@
 }
 
 #single_market_id .create_product_modal .create_product_field textarea {
-  min-height: 72px;
+  min-height: 64px;
   resize: vertical;
   line-height: 1.5;
 }
 
 #single_market_id .create_product_category_field h4 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--app-text);
   font-size: 11px;
   font-weight: 600;
 }
 
 #single_market_id .create_product_modal .category_pills {
-  gap: 7px;
+  gap: 6px;
   margin: 0;
 }
 
@@ -3702,18 +3714,18 @@
   display: flex;
   flex: 0 0 auto;
   justify-content: flex-end;
-  gap: 9px;
-  margin: 0 -24px -24px;
-  padding: 13px 24px 24px;
+  gap: 8px;
+  margin: 0 -20px -20px;
+  padding: 10px 20px 20px;
   border-top: 1px solid var(--border-subtle);
   background: var(--surface);
 }
 
 #single_market_id .create_product_footer button {
-  min-height: 40px;
-  padding: 0 15px;
+  min-height: 38px;
+  padding: 0 13px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -3733,12 +3745,12 @@
 
 #single_market_id .create_product_footer .submit_product {
   width: auto;
-  min-width: 132px;
-  min-height: 40px;
+  min-width: 120px;
+  min-height: 38px;
   margin: 0;
-  padding: 0 16px;
+  padding: 0 14px;
   border-color: var(--accent);
-  border-radius: 6px;
+  border-radius: 8px;
   color: #fff;
   background: var(--accent);
   box-shadow: none;
@@ -3759,14 +3771,14 @@
   }
 
   #single_market_id .create_product_upload {
-    grid-template-columns: 94px minmax(0, 1fr);
-    gap: 12px;
-    padding-bottom: 14px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 11px;
   }
 
   #single_market_id .create_product_image_picker {
-    width: 94px;
-    height: 80px;
+    width: 86px;
+    height: 68px;
   }
 
   #single_market_id .create_product_field_grid {
@@ -3777,12 +3789,22 @@
     grid-column: 1 / -1;
   }
 
+  #single_market_id .create_product_section--about {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #single_market_id .create_product_modal .create_product_field textarea {
+    min-height: 72px;
+  }
+
   #single_market_id .create_product_modal form {
     flex: 1 1 auto;
   }
 
   #single_market_id .create_product_form_content {
-    gap: 16px;
+    gap: 12px;
   }
 
   #single_market_id .create_product_footer {

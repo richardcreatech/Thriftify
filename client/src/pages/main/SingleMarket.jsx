@@ -552,7 +552,7 @@ function SingleMarket() {
                 </section>
 
                 <section
-                  className="create_product_section"
+                  className="create_product_section create_product_section--about"
                   aria-labelledby="create_product_about_heading"
                 >
                   <div className="create_product_section_heading">
