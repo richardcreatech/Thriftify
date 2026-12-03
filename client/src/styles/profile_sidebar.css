@@ -9,7 +9,7 @@
   top: 0;
   padding: 1rem 0.4rem;
   border-left: 1px solid var(--border-subtle);
-  background: var(--sidebar-background);
+  background: transparent;
 }
 
 .profile_sidebar_navigation {
