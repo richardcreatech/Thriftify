@@ -147,8 +147,6 @@
   box-shadow: var(--surface-shadow);
 }
 
-:root[data-theme="light"] #single_market_id .my_product .product_name,
-:root[data-theme="light"] #single_market_id .my_product .product_price,
 :root[data-theme="light"] #single_market_id .modal_header h2,
 :root[data-theme="light"] #single_market_id .details_section > label,
 :root[data-theme="light"] #single_market_id .create_product_modal form > h4,

@@ -818,6 +818,9 @@ function SingleMarket() {
                   <section id="all_my_products">
                     {filteredProducts.map((product, index) => {
                       const isAvailable = Number(product.quantity) > 0;
+                      const formattedPrice = Number(product.price).toLocaleString(
+                        "en-NG",
+                      );
                       const cardLayout =
                         index % 6 === 0
                           ? "my_product--feature"
@@ -834,33 +837,38 @@ function SingleMarket() {
                             type="button"
                             className="product_image_button"
                             onClick={() => openProductDrawer(product)}
-                            aria-label={`View details for ${product.name}`}
+                            aria-haspopup="dialog"
+                            aria-label={`View details for ${product.name}, ₦${formattedPrice}, ${
+                              isAvailable ? "In stock" : "Out of stock"
+                            }`}
                           >
                             <img src={getProductImage(product)} alt="" />
-                            <span
-                              className={`product_image_status product_availability ${
-                                isAvailable ? "available" : "out_of_stock"
-                              }`}
-                            >
-                              {isAvailable ? "In stock" : "Out of stock"}
-                            </span>
-                          </button>
-                          <div className="product_card_info">
-                            <span className="product_card_category">
-                              {product.category || "Uncategorised"}
-                            </span>
-                            <h3>{product.name}</h3>
-                            <div className="product_card_footer">
-                              <strong>
-                                ₦{Number(product.price).toLocaleString("en-NG")}
-                              </strong>
-                              <span>
-                                {Number(product.quantity) > 0
-                                  ? `${product.quantity} in stock`
-                                  : "Out of stock"}
+                            <div className="product_image_overlay">
+                              <span
+                                className={`product_image_status product_availability ${
+                                  isAvailable ? "available" : "out_of_stock"
+                                }`}
+                              >
+                                {isAvailable ? "In stock" : "Out of stock"}
                               </span>
+                              <div className="product_image_copy">
+                                <span className="product_card_category">
+                                  {product.category || "Uncategorised"}
+                                </span>
+                                <span className="product_name">
+                                  {product.name}
+                                </span>
+                                <span className="product_price">
+                                  ₦{formattedPrice}
+                                </span>
+                                <span className="product_stock">
+                                  {isAvailable
+                                    ? `${product.quantity} in stock`
+                                    : "No units available"}
+                                </span>
+                              </div>
                             </div>
-                          </div>
+                          </button>
                         </article>
                       );
                     })}
