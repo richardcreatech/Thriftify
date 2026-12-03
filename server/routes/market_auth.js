@@ -24,6 +24,7 @@ market_routes.post("/create_market/:marketId", authMiddle, upload.single("image"
 market_routes.patch(
   "/edit_product/:marketId/product/:productId",
   authMiddle,
+  upload.array("images"),
   edit_product,
 );
 market_routes.delete(

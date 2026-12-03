@@ -71,11 +71,15 @@ function SingleMarket() {
   const [category, setCategory] = useState("");
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [activeTab, setActiveTab] = useState("details");
   const [description, setDescription] = useState("");
   const [condition, setCondition] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
+  const [existingProductImages, setExistingProductImages] = useState([]);
+  const [newProductImages, setNewProductImages] = useState([]);
+  const [editError, setEditError] = useState("");
+  const [isUpdatingProduct, setIsUpdatingProduct] = useState(false);
+  const [productEditWarning, setProductEditWarning] = useState("");
   const availableProducts = marketProducts.filter(
     (product) => Number(product.quantity) > 0,
   );
@@ -113,6 +117,18 @@ function SingleMarket() {
   const productFilterRef = useRef(null);
   const productFilterCloseRef = useRef(null);
   const productFilterTriggerRef = useRef(null);
+  const editImageInputRef = useRef(null);
+  const pendingEditImagesRef = useRef([]);
+  const nextEditImageIdRef = useRef(0);
+
+  useEffect(
+    () => () => {
+      pendingEditImagesRef.current.forEach(({ preview }) =>
+        URL.revokeObjectURL(preview),
+      );
+    },
+    [],
+  );
 
   const openProductDrawer = (product) => {
     setViewProduct(product);
@@ -233,7 +249,46 @@ function SingleMarket() {
     URL.revokeObjectURL(imagePreview);
   };
 
+  const updatePendingEditImages = (images) => {
+    pendingEditImagesRef.current = images;
+    setNewProductImages(images);
+  };
+
+  const clearPendingEditImages = () => {
+    pendingEditImagesRef.current.forEach(({ preview }) =>
+      URL.revokeObjectURL(preview),
+    );
+    updatePendingEditImages([]);
+  };
+
+  const handleEditImageSelection = (event) => {
+    const files = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = "";
+
+    if (!files.length) {
+      return;
+    }
+
+    if (files.some((file) => !file.type.startsWith("image/"))) {
+      setEditError("Please choose image files only.");
+      return;
+    }
+
+    const addedImages = files.map((file) => ({
+      id: nextEditImageIdRef.current++,
+      file,
+      preview: URL.createObjectURL(file),
+    }));
+
+    updatePendingEditImages([
+      ...pendingEditImagesRef.current,
+      ...addedImages,
+    ]);
+    setEditError("");
+  };
+
   const handleEditProduct = (product) => {
+    clearPendingEditImages();
     setSelectedProduct(product);
     setName(product.name ?? "");
     setDescription(product.description ?? "");
@@ -241,11 +296,45 @@ function SingleMarket() {
     setQuantity(String(product.quantity ?? ""));
     setCategory(product.category ?? "");
     setCondition(product.condition ?? "");
-
-    setImageFile(null);
-    setImagePreview(null);
-    setActiveTab("details");
+    setExistingProductImages(
+      Array.isArray(product.images) ? product.images : [],
+    );
+    setEditError("");
+    setProductEditWarning("");
+    setIsUpdatingProduct(false);
     setShowEditModal(true);
+  };
+
+  const handleRemovePendingEditImage = (imageId) => {
+    const removedImage = pendingEditImagesRef.current.find(
+      (image) => image.id === imageId,
+    );
+    if (removedImage) {
+      URL.revokeObjectURL(removedImage.preview);
+    }
+    updatePendingEditImages(
+      pendingEditImagesRef.current.filter((image) => image.id !== imageId),
+    );
+  };
+
+  const handleCancelEdit = () => {
+    if (isUpdatingProduct) {
+      return;
+    }
+
+    clearPendingEditImages();
+    if (selectedProduct) {
+      setName(selectedProduct.name ?? "");
+      setDescription(selectedProduct.description ?? "");
+      setPrice(String(selectedProduct.price ?? ""));
+      setQuantity(String(selectedProduct.quantity ?? ""));
+      setCategory(selectedProduct.category ?? "");
+      setCondition(selectedProduct.condition ?? "");
+    }
+    setExistingProductImages([]);
+    setSelectedProduct(null);
+    setEditError("");
+    setShowEditModal(false);
   };
 
   const handleSubmit = async (e) => {
@@ -359,8 +448,35 @@ function SingleMarket() {
 
     if (!selectedProduct) return;
 
+    if (!category.trim()) {
+      setEditError("Please choose a product category.");
+      return;
+    }
+
+    if (existingProductImages.length + newProductImages.length === 0) {
+      setEditError("Add at least one product image before saving.");
+      return;
+    }
+
+    setIsUpdatingProduct(true);
+    setEditError("");
+
     try {
       const token = localStorage.getItem("token");
+      const formData = new FormData();
+      formData.append("name", name.trim());
+      formData.append("description", description.trim());
+      formData.append("price", String(Number(price)));
+      formData.append("quantity", String(Number(quantity)));
+      formData.append("category", category);
+      formData.append("condition", condition);
+      formData.append(
+        "keepImageIds",
+        JSON.stringify(existingProductImages.map((image) => image.id)),
+      );
+      newProductImages.forEach(({ file }) => {
+        formData.append("images", file);
+      });
 
       const response = await fetch(
         `${API_BASE_URL}/market/edit_product/${id}/product/${selectedProduct.id}`,
@@ -368,40 +484,47 @@ function SingleMarket() {
           method: "PATCH",
           headers: {
             Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            name: name.trim(),
-            description: description.trim(),
-            price: Number(price),
-            quantity: Number(quantity),
-            category,
-            condition,
-          }),
+          body: formData,
         },
       );
 
       const data = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || !data.success || !data.product) {
         throw new Error(data.message || "Failed to update product.");
       }
 
-      setMarket((prev) => ({
-        ...prev,
-        products: prev.products.map((product) =>
-          product.id === data.product.id ? data.product : product,
-        ),
-      }));
+      setMarket((prev) =>
+        prev
+          ? {
+              ...prev,
+              products: prev.products.map((product) =>
+                String(product.id) === String(data.product.id)
+                  ? data.product
+                  : product,
+              ),
+            }
+          : prev,
+      );
 
+      setViewProduct((prev) =>
+        prev && String(prev.id) === String(data.product.id)
+          ? data.product
+          : prev,
+      );
+      setProductEditWarning(data.warning || "");
+      clearPendingEditImages();
+      setExistingProductImages([]);
       setShowEditModal(false);
       setSelectedProduct(null);
-      setImageFile(null);
-      setImagePreview(null);
-
-      console.log(data.message);
-    } catch (err) {
-      console.error(err.message);
+    } catch (error) {
+      console.error("Edit product error:", error);
+      setEditError(
+        error instanceof Error ? error.message : "Failed to update product.",
+      );
+    } finally {
+      setIsUpdatingProduct(false);
     }
   };
 
@@ -687,177 +810,269 @@ function SingleMarket() {
       )}
 
       {showEditModal && (
-        <div className="modal_overlay">
+        <div
+          className="modal_overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              handleCancelEdit();
+            }
+          }}
+        >
           <div
             className="edit_product_modal"
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit_product_title"
+            onClick={(event) => event.stopPropagation()}
           >
-            <button
-              type="button"
-              className="close_modal"
-              onClick={() => setShowEditModal(false)}
-              aria-label="Close edit product dialog"
-            >
-              ✕
-            </button>
-
-            {/* LEFT SIDE */}
-            <section className="product_preview">
-              <div className="preview_img">
-                {/* <img src={selectedProduct?.imageURL} alt={name} /> */}
-
-                <img
-                  src={getProductImage(selectedProduct)}
-                  alt={name}
-                />
-              </div>
-
-              <div className="preview_details">
-                <h2 id="edit_product_title">{name || "Edit product"}</h2>
-
-                <h3>₦{price}</h3>
-
-                <p>
-                  <strong>Quantity:</strong> {quantity}
-                </p>
-
-                <span className="preview_category">{category}</span>
-              </div>
-            </section>
-
-            {/* RIGHT SIDE */}
-            <section className="edit_panel">
-              <div className="edit_headers" role="tablist" aria-label="Edit product">
+            <form className="edit_product_form" onSubmit={handleEditSubmit}>
+              <header className="edit_product_header">
+                <div>
+                  <span className="edit_product_eyebrow">PRODUCT DETAILS</span>
+                  <h2 id="edit_product_title">Edit product</h2>
+                  <p>Update your product information and images.</p>
+                </div>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={activeTab === "details"}
-                  className={activeTab === "details" ? "active_tab" : ""}
-                  onClick={() => setActiveTab("details")}
+                  className="edit_product_close"
+                  onClick={handleCancelEdit}
+                  aria-label="Close edit product dialog"
+                  disabled={isUpdatingProduct}
                 >
-                  Edit Product Details
+                  <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
                 </button>
+              </header>
 
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === "image"}
-                  className={activeTab === "image" ? "active_tab" : ""}
-                  onClick={() => setActiveTab("image")}
+              <div className="edit_product_body">
+                <section
+                  className="edit_product_images_section"
+                  aria-labelledby="edit_product_images_heading"
                 >
-                  Edit Image
-                </button>
-              </div>
-
-              {activeTab === "details" && (
-                <div className="details_section" role="tabpanel">
-                  <label>Product Name</label>
-                  <input
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-
-                  <label>Price</label>
-                  <input
-                    type="number"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                  />
-
-                  <label>Product Description</label>
-                  <textarea
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Describe your product..."
-                  />
-
-                  <label>Product Condition</label>
-                  <select
-                    value={condition}
-                    onChange={(e) => setCondition(e.target.value)}
-                    required
-                  >
-                    <option value="">Select condition</option>
-                    <option value="new">New</option>
-                    <option value="used">Used</option>
-                    <option value="refurbished">Refurbished</option>
-                  </select>
-
-                  <label>Quantity</label>
-                  <input
-                    type="number"
-                    value={quantity}
-                    onChange={(e) => setQuantity(e.target.value)}
-                  />
-
-                  <label>Category</label>
-
-                  <div className="category_pills">
-                    {editCategories.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        className={
-                          category === item
-                            ? "category_pill active"
-                            : "category_pill"
-                        }
-                        onClick={() => setCategory(item)}
-                      >
-                        {item}
-                      </button>
-                    ))}
+                  <div className="edit_product_section_header">
+                    <div>
+                      <h3 id="edit_product_images_heading">Product images</h3>
+                      <p>
+                        {existingProductImages.length + newProductImages.length}{" "}
+                        selected. The first image appears on your product card.
+                      </p>
+                    </div>
                   </div>
 
-                  <button onClick={handleEditSubmit} className="save_changes">
-                    Save Changes
-                  </button>
-                </div>
-              )}
+                  <div className="edit_product_image_grid">
+                    {existingProductImages.map((image, index) => (
+                      <div
+                        className="edit_product_image_item"
+                        key={`existing-${image.id}`}
+                      >
+                        <img
+                          src={image.image_url || market_icon}
+                          alt={`${name || "Product"} image ${index + 1}`}
+                        />
+                        {index === 0 && (
+                          <span className="edit_product_image_cover">Cover</span>
+                        )}
+                        <button
+                          type="button"
+                          className="edit_product_image_remove"
+                          aria-label={`Remove existing image ${index + 1}`}
+                          onClick={() =>
+                            setExistingProductImages((images) =>
+                              images.filter(
+                                (existingImage) =>
+                                  String(existingImage.id) !== String(image.id),
+                              ),
+                            )
+                          }
+                        >
+                          <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+                        </button>
+                      </div>
+                    ))}
 
-              {activeTab === "image" && (
-                <div className="image_section" role="tabpanel">
-                  <div className="image_upload_box">
-                    <div className="image_upload_box">
+                    {newProductImages.map((image, index) => (
+                      <div
+                        className="edit_product_image_item"
+                        key={`new-${image.id}`}
+                      >
+                        <img
+                          src={image.preview}
+                          alt={`${name || "Product"} new image ${
+                            existingProductImages.length + index + 1
+                          }`}
+                        />
+                        {existingProductImages.length + index === 0 && (
+                          <span className="edit_product_image_cover">Cover</span>
+                        )}
+                        <button
+                          type="button"
+                          className="edit_product_image_remove"
+                          aria-label={`Remove new image ${index + 1}`}
+                          onClick={() =>
+                            handleRemovePendingEditImage(image.id)
+                          }
+                        >
+                          <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+                        </button>
+                      </div>
+                    ))}
+
+                    <label
+                      className="edit_product_add_image"
+                      htmlFor="edit_product_image_input"
+                    >
                       <input
+                        ref={editImageInputRef}
+                        id="edit_product_image_input"
+                        className="edit_product_file_input"
                         type="file"
                         accept="image/*"
-                        onChange={handleImageChange}
+                        multiple
+                        onChange={handleEditImageSelection}
+                        disabled={isUpdatingProduct}
                       />
+                      <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
+                      <span>Add images</span>
+                    </label>
+                  </div>
+                </section>
 
-                      <p>
-                        {imageFile
-                          ? imageFile.name
-                          : "Choose a new image for this product."}
-                      </p>
-
-                      <img
-                        src={imagePreview ?? getProductImage(selectedProduct)}
-                        alt={name}
-                        className="edit_image_preview"
-                      />
+                <div className="edit_product_sections">
+                  <section
+                    className="edit_product_section"
+                    aria-labelledby="edit_product_information_heading"
+                  >
+                    <div className="edit_product_section_header">
+                      <h3 id="edit_product_information_heading">
+                        Product information
+                      </h3>
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={!imageFile}
-                      onClick={() => {
-                        // We'll connect this to the image-update endpoint.
-                      }}
-                    >
-                      Update Image
-                    </button>
+                    <div className="edit_product_fields">
+                      <label className="edit_product_field edit_product_field--wide">
+                        Product name
+                        <input
+                          type="text"
+                          value={name}
+                          onChange={(event) => setName(event.target.value)}
+                          required
+                        />
+                      </label>
 
-                    <p>Choose an image to preview it.</p>
-                  </div>
+                      <div className="edit_product_category_field edit_product_field--wide">
+                        <span className="edit_product_field_label">Category</span>
+                        <div
+                          className="category_pills"
+                          role="group"
+                          aria-label="Product category"
+                        >
+                          {editCategories.map((item) => (
+                            <button
+                              key={item}
+                              type="button"
+                              className={
+                                category === item
+                                  ? "category_pill active"
+                                  : "category_pill"
+                              }
+                              aria-pressed={category === item}
+                              onClick={() => setCategory(item)}
+                            >
+                              {item}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
 
-                  <button disabled>Update Image (Coming Soon)</button>
+                      <label className="edit_product_field edit_product_field--wide">
+                        Description
+                        <textarea
+                          value={description}
+                          onChange={(event) =>
+                            setDescription(event.target.value)
+                          }
+                          placeholder="Describe your product..."
+                        />
+                      </label>
+                    </div>
+                  </section>
+
+                  <section
+                    className="edit_product_section"
+                    aria-labelledby="edit_product_pricing_heading"
+                  >
+                    <div className="edit_product_section_header">
+                      <h3 id="edit_product_pricing_heading">
+                        Pricing &amp; inventory
+                      </h3>
+                    </div>
+
+                    <div className="edit_product_fields edit_product_fields--two">
+                      <label className="edit_product_field">
+                        Price (₦)
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={price}
+                          onChange={(event) => setPrice(event.target.value)}
+                          required
+                        />
+                      </label>
+
+                      <label className="edit_product_field">
+                        Available quantity
+                        <input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={quantity}
+                          onChange={(event) => setQuantity(event.target.value)}
+                          required
+                        />
+                      </label>
+
+                      <label className="edit_product_field edit_product_field--wide">
+                        Condition
+                        <select
+                          value={condition}
+                          onChange={(event) => setCondition(event.target.value)}
+                          required
+                        >
+                          <option value="">Select condition</option>
+                          <option value="new">New</option>
+                          <option value="used">Used</option>
+                          <option value="refurbished">Refurbished</option>
+                        </select>
+                      </label>
+                    </div>
+                  </section>
                 </div>
-              )}
-            </section>
+
+                {editError && (
+                  <p className="edit_product_error" role="alert">
+                    {editError}
+                  </p>
+                )}
+              </div>
+
+              <footer className="edit_product_footer">
+                <button
+                  type="button"
+                  className="edit_product_cancel"
+                  onClick={handleCancelEdit}
+                  disabled={isUpdatingProduct}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="edit_product_save"
+                  disabled={isUpdatingProduct}
+                >
+                  {isUpdatingProduct ? "Saving..." : "Save changes"}
+                </button>
+              </footer>
+            </form>
           </div>
         </div>
       )}
@@ -1001,6 +1216,12 @@ function SingleMarket() {
                   </label>
                 </div>
               </div>
+
+              {productEditWarning && (
+                <p className="product_edit_warning" role="status">
+                  {productEditWarning}
+                </p>
+              )}
 
               <div
                 className={`product_filter_layer${showCategoryFilter ? " is-open" : ""}`}
