@@ -3,7 +3,7 @@
   flex: 0 0 58px;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.625rem;
   height: 100vh;
   position: sticky;
   top: 0;
@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.625rem;
 }
 
 .profile_sidebar_spacer {
@@ -30,11 +30,10 @@
   height: 40px;
   place-items: center;
   border: 0;
-  border-radius: 9px;
-  background: transparent;
+  border-radius: 10px;
+  background: var(--sidebar-item-background);
   color: var(--text-faint);
   cursor: pointer;
-  font-size: 0.95rem;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -46,6 +45,11 @@
 .profile_sidebar_link.active {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.profile_sidebar_link,
+.profile_theme_toggle {
+  font-size: 1rem;
 }
 
 /* .profile_sidebar_link.active::before {
@@ -70,11 +74,10 @@
   flex: 0 0 auto;
   place-items: center;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 0.95rem;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -115,5 +118,6 @@
   .profile_theme_toggle {
     width: 36px;
     height: 36px;
+    font-size: 0.95rem;
   }
 }
