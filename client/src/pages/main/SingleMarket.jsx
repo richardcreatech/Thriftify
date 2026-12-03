@@ -1,7 +1,6 @@
 import {
   faBoxOpen,
   faEdit,
-  faFilter,
   faPlus,
   faSearch,
   faTrashCan,
@@ -44,9 +43,6 @@ function SingleMarket() {
   });
   const [search, setSearch] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
-  const [sortBy, setSortBy] = useState("name");
-  const [priceFrom, setPriceFrom] = useState("");
-  const [priceTo, setPriceTo] = useState("");
   const isMarketplaceLoaded =
     marketLoadState.id === id && marketLoadState.status === "loaded";
   const marketProducts = isMarketplaceLoaded ? market?.products ?? [] : [];
@@ -57,21 +53,12 @@ function SingleMarket() {
         .filter((productCategory) => Boolean(productCategory)),
     ),
   ];
-  const categories = ["All", ...productCategories];
-  const categoryCounts = new Map(
-    productCategories.map((productCategory) => [
-      productCategory,
-      marketProducts.filter((product) => product.category === productCategory)
-        .length,
-    ]),
-  );
   const editCategories = [...new Set([...categories_box, ...productCategories])];
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [quantity, setQuantity] = useState("");
   const [category, setCategory] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeTab, setActiveTab] = useState("details");
@@ -87,45 +74,21 @@ function SingleMarket() {
   );
   const filteredProducts = marketProducts
     .filter((product) => {
-      const matchesCategory =
-        selectedCategory === "All" || product.category === selectedCategory;
       const searchTerm = search.trim().toLowerCase();
       const matchesSearch =
         !searchTerm ||
-        [product.name, product.description, product.category].some((value) =>
-          value?.toLowerCase().includes(searchTerm),
+        [product.name, product.description].some((value) =>
+          String(value ?? "")
+            .toLowerCase()
+            .includes(searchTerm),
         );
-      const matchesPriceFrom =
-        priceFrom === "" || Number(product.price) >= Number(priceFrom);
-      const matchesPriceTo =
-        priceTo === "" || Number(product.price) <= Number(priceTo);
       const isAvailable = Number(product.quantity) > 0;
       const matchesAvailability =
         availabilityFilter === "all" ||
         (availabilityFilter === "available" && isAvailable) ||
         (availabilityFilter === "out" && !isAvailable);
 
-      return (
-        matchesCategory &&
-        matchesSearch &&
-        matchesPriceFrom &&
-        matchesPriceTo &&
-        matchesAvailability
-      );
-    })
-    .sort((first, second) => {
-      if (sortBy === "price-low" || sortBy === "price-high") {
-        const difference = Number(first.price) - Number(second.price);
-        return sortBy === "price-low" ? difference : -difference;
-      }
-
-      if (sortBy === "stock-low" || sortBy === "stock-high") {
-        const difference = Number(first.quantity) - Number(second.quantity);
-        return sortBy === "stock-low" ? difference : -difference;
-      }
-
-      const difference = (first.name ?? "").localeCompare(second.name ?? "");
-      return sortBy === "name-desc" ? -difference : difference;
+      return matchesSearch && matchesAvailability;
     });
 
   const [showProductDrawer, setShowProductDrawer] = useState(false);
@@ -378,10 +341,6 @@ function SingleMarket() {
     setMarketLoadState({ id, status: "loading", error: "" });
     setSearch("");
     setAvailabilityFilter("all");
-    setSortBy("name");
-    setPriceFrom("");
-    setPriceTo("");
-    setSelectedCategory("All");
 
     const fetchMarket = async () => {
       try {
@@ -809,87 +768,6 @@ function SingleMarket() {
           </div>
         ) : (
           <div className="products_workspace">
-            <aside className="products_filter_sidebar" aria-label="Product filters">
-              <div className="filter_sidebar_heading">
-                <h3>
-                  <FontAwesomeIcon icon={faFilter} aria-hidden="true" />
-                  Filters
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory("All");
-                    setPriceFrom("");
-                    setPriceTo("");
-                    setSortBy("name");
-                  }}
-                  disabled={
-                    selectedCategory === "All" &&
-                    priceFrom === "" &&
-                    priceTo === "" &&
-                    sortBy === "name"
-                  }
-                >
-                  Reset
-                </button>
-              </div>
-
-              <fieldset className="product_filter_group">
-                <legend>Category</legend>
-                <div className="product_category_filters">
-                  {categories.map((item) => (
-                    <button
-                      type="button"
-                      key={item}
-                      className={
-                        selectedCategory === item ? "active_category" : ""
-                      }
-                      aria-pressed={selectedCategory === item}
-                      onClick={() => setSelectedCategory(item)}
-                    >
-                      <span className="category_filter_check" aria-hidden="true" />
-                      {item}
-                      <span className="category_filter_count">
-                        {item === "All"
-                          ? marketProducts.length
-                          : categoryCounts.get(item) ?? 0}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="product_filter_group">
-                <legend>Price range</legend>
-                <div className="product_price_range">
-                  <label>
-                    <span>Min</span>
-                    <input
-                      type="number"
-                      min="0"
-                      placeholder="0"
-                      value={priceFrom}
-                      onChange={(event) => setPriceFrom(event.target.value)}
-                      aria-label="Minimum price"
-                    />
-                  </label>
-                  <span className="price_range_separator">to</span>
-                  <label>
-                    <span>Max</span>
-                    <input
-                      type="number"
-                      min="0"
-                      placeholder="Any"
-                      value={priceTo}
-                      onChange={(event) => setPriceTo(event.target.value)}
-                      aria-label="Maximum price"
-                    />
-                  </label>
-                </div>
-              </fieldset>
-
-            </aside>
-
             <div className="products_results">
               <div className="product_toolbar">
                 <div
@@ -926,21 +804,6 @@ function SingleMarket() {
                 </div>
 
                 <div className="product_toolbar_actions">
-                  <label className="product_sort_filter">
-                    <span>Sort by</span>
-                    <select
-                      value={sortBy}
-                      onChange={(event) => setSortBy(event.target.value)}
-                      aria-label="Sort products"
-                    >
-                      <option value="name">Name A–Z</option>
-                      <option value="name-desc">Name Z–A</option>
-                      <option value="price-low">Price: low to high</option>
-                      <option value="price-high">Price: high to low</option>
-                      <option value="stock-high">Stock: high to low</option>
-                      <option value="stock-low">Stock: low to high</option>
-                    </select>
-                  </label>
                   <label className="my_search">
                     <FontAwesomeIcon icon={faSearch} />
                     <input
@@ -961,13 +824,19 @@ function SingleMarket() {
                     products
                   </p>
                   <section id="all_my_products">
-                    {filteredProducts.map((product) => {
+                    {filteredProducts.map((product, index) => {
                       const isAvailable = Number(product.quantity) > 0;
+                      const cardLayout =
+                        index % 6 === 0
+                          ? "my_product--feature"
+                          : index % 6 === 3
+                            ? "my_product--portrait"
+                            : "my_product--standard";
 
                       return (
                         <article
                           key={product.id}
-                          className="my_product my_product--standard"
+                          className={`my_product ${cardLayout}`}
                         >
                           <button
                             type="button"
@@ -981,7 +850,7 @@ function SingleMarket() {
                                 isAvailable ? "available" : "out_of_stock"
                               }`}
                             >
-                              {isAvailable ? "Available" : "Out of stock"}
+                              {isAvailable ? "In stock" : "Out of stock"}
                             </span>
                           </button>
                           <div className="product_card_info">
@@ -1009,20 +878,17 @@ function SingleMarket() {
                 <div className="products_no_results">
                   <h3>No products found</h3>
                   <p>
-                    Try changing your search or filters to see more products.
+                    Try changing your search or inventory selection to see more
+                    products.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setSearch("");
                       setAvailabilityFilter("all");
-                      setSelectedCategory("All");
-                      setPriceFrom("");
-                      setPriceTo("");
-                      setSortBy("name");
                     }}
                   >
-                    Clear filters
+                    Clear search and selection
                   </button>
                 </div>
               )}

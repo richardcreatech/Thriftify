@@ -3086,3 +3086,201 @@
     padding: 22px;
   }
 }
+
+/* Editorial marketplace product layout */
+#single_market_id .products_workspace {
+  display: block;
+}
+
+#single_market_id .product_toolbar {
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+#single_market_id .inventory_status_tabs {
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 4px;
+  background: #121015;
+  border: 1px solid #302b35;
+  border-radius: 7px;
+}
+
+#single_market_id .inventory_status_tabs button {
+  min-height: 36px;
+  padding-inline: 13px;
+  border-radius: 4px;
+}
+
+#single_market_id .inventory_status_tabs button.selected {
+  background: #31213f;
+  border-color: #59406d;
+}
+
+#single_market_id .product_toolbar_actions {
+  flex: 1 1 250px;
+  margin-left: 0;
+}
+
+#single_market_id .product_toolbar .my_search {
+  flex: 0 1 340px;
+  min-height: 44px;
+  margin-left: auto;
+  border-radius: 5px;
+}
+
+#single_market_id .products_result_count {
+  margin-bottom: 16px;
+}
+
+#single_market_id #all_my_products {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-items: start;
+  gap: clamp(20px, 2.4vw, 32px) clamp(12px, 1.8vw, 22px);
+}
+
+#single_market_id #all_my_products .my_product {
+  grid-column: span 3;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: none;
+}
+
+#single_market_id #all_my_products .my_product:hover {
+  border: 0;
+  transform: none;
+}
+
+#single_market_id #all_my_products .my_product--feature {
+  grid-column: span 6;
+}
+
+#single_market_id #all_my_products .my_product > .product_image_button {
+  aspect-ratio: 0.88 / 1;
+  border-radius: 2px;
+  background: #17141a;
+}
+
+#single_market_id #all_my_products .my_product--feature > .product_image_button {
+  aspect-ratio: 1.18 / 1;
+}
+
+#single_market_id #all_my_products .my_product--portrait > .product_image_button {
+  aspect-ratio: 0.72 / 1;
+}
+
+#single_market_id #all_my_products .product_card_info {
+  gap: 6px;
+  padding: 11px 0 0;
+}
+
+#single_market_id #all_my_products .product_card_category {
+  color: #b596ce;
+  font-size: 10px;
+  letter-spacing: 0.025em;
+}
+
+#single_market_id #all_my_products .product_card_info h3 {
+  min-height: 0;
+  color: #f5f1f7;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+#single_market_id #all_my_products .product_card_footer {
+  align-items: center;
+  padding-top: 3px;
+}
+
+#single_market_id #all_my_products .product_card_footer strong {
+  font-size: 14px;
+}
+
+#single_market_id #all_my_products .product_card_footer > span {
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  #single_market_id .product_toolbar {
+    flex-wrap: wrap;
+  }
+
+  #single_market_id .product_toolbar_actions {
+    flex: 1 1 220px;
+    width: auto;
+  }
+
+  #single_market_id .product_toolbar .my_search {
+    flex-basis: min(100%, 340px);
+  }
+
+  #single_market_id #all_my_products {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  #single_market_id #all_my_products .my_product {
+    grid-column: span 2;
+  }
+
+  #single_market_id #all_my_products .my_product--feature {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 640px) {
+  #single_market_id .product_toolbar {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  #single_market_id .inventory_status_tabs {
+    justify-content: space-between;
+  }
+
+  #single_market_id .inventory_status_tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  #single_market_id .product_toolbar_actions {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  #single_market_id .product_toolbar .my_search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  #single_market_id #all_my_products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  #single_market_id #all_my_products .my_product {
+    grid-column: span 2;
+  }
+
+  #single_market_id #all_my_products .my_product--feature {
+    grid-column: span 4;
+  }
+
+  #single_market_id #all_my_products .my_product--feature > .product_image_button {
+    aspect-ratio: 1.2 / 1;
+  }
+}
+
+@media (max-width: 380px) {
+  #single_market_id .inventory_status_tabs button {
+    gap: 4px;
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+}
