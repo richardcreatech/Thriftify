@@ -422,13 +422,6 @@ function SingleMarket() {
   return (
     <section id="single_market_id">
       <header className="products_page_header">
-        <div>
-          <p className="products_eyebrow">Marketplace inventory</p>
-          <h1>Products</h1>
-          <p className="products_subtitle">
-            Manage the products listed in this marketplace.
-          </p>
-        </div>
         {marketProducts.length > 0 && (
           <button
             type="button"
@@ -779,19 +772,6 @@ function SingleMarket() {
       )}
 
       <section id="display_my_products">
-        <div className="products_section_heading">
-          <div>
-            <h2>Inventory</h2>
-            {marketProducts.length > 0 && (
-              <p>
-                {marketProducts.length}{" "}
-                {marketProducts.length === 1 ? "product" : "products"} in this
-                marketplace
-              </p>
-            )}
-          </div>
-        </div>
-
         {marketLoadState.id !== id || marketLoadState.status === "loading" ? (
           <p className="products_loading_state" role="status">
             Loading marketplace products…
