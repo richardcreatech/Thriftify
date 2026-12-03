@@ -5,8 +5,8 @@ import {
   faTrashCan,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useCallback, useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import market_icon from "../../assets/market_icon.png";
 import "../../styles/products.css";
 import { API_BASE_URL } from "../../config/api.js";
@@ -34,6 +34,8 @@ function SingleMarket() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [productToDelete, setProductToDelete] = useState(null);
   const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [market, setMarket] = useState(null);
   const [search, setSearch] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
@@ -122,7 +124,7 @@ function SingleMarket() {
     URL.revokeObjectURL(imagePreview);
   };
 
-  const handleEditProduct = (product) => {
+  const handleEditProduct = useCallback((product) => {
     setSelectedProduct(product);
     setName(product.name ?? "");
     setDescription(product.description ?? "");
@@ -135,7 +137,7 @@ function SingleMarket() {
     setImagePreview(null);
     setActiveTab("details");
     setShowEditModal(true);
-  };
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -322,6 +324,28 @@ function SingleMarket() {
 
     fetchMarket();
   }, [id]);
+
+  useEffect(() => {
+    const { productQuickAction, productId } = location.state ?? {};
+
+    if (!market || !productQuickAction) {
+      return;
+    }
+
+    const product = market.products?.find(
+      (marketProduct) => String(marketProduct.id) === String(productId),
+    );
+
+    if (product && productQuickAction === "edit") {
+      handleEditProduct(product);
+    } else if (product && productQuickAction === "view") {
+      setViewProduct(product);
+      setShowProductDrawer(true);
+    }
+
+    navigate(location.pathname, { replace: true, state: null });
+  }, [handleEditProduct, location.pathname, location.state, market, navigate]);
+
   console.log(market);
 
   return (
