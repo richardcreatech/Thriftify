@@ -1,5 +1,6 @@
 import {
   faArrowUpRightFromSquare,
+  faBoxOpen,
   faEdit,
   faPlus,
   faSearch,
@@ -31,26 +32,24 @@ const getProductImage = (product) =>
   product?.images?.[0]?.image_url ??
   market_icon;
 
-const productCardLayouts = [
-  "feature",
-  "standard",
-  "standard",
-  "portrait",
-  "wide",
-  "standard",
-  "standard",
-  "feature",
-];
-
 function SingleMarket() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [productToDelete, setProductToDelete] = useState(null);
   const { id } = useParams();
   const [market, setMarket] = useState(null);
+  const [marketLoadState, setMarketLoadState] = useState({
+    id: null,
+    status: "loading",
+    error: "",
+  });
   const [search, setSearch] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
   const [sortBy, setSortBy] = useState("name");
-  const marketProducts = market?.products ?? [];
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+  const isMarketplaceLoaded =
+    marketLoadState.id === id && marketLoadState.status === "loaded";
+  const marketProducts = isMarketplaceLoaded ? market?.products ?? [] : [];
   const productCategories = [
     ...new Set(
       marketProducts
@@ -86,16 +85,29 @@ function SingleMarket() {
     .filter((product) => {
       const matchesCategory =
         selectedCategory === "All" || product.category === selectedCategory;
-      const matchesSearch = product.name
-        ?.toLowerCase()
-        .includes(search.trim().toLowerCase());
+      const searchTerm = search.trim().toLowerCase();
+      const matchesSearch =
+        !searchTerm ||
+        [product.name, product.description, product.category].some((value) =>
+          value?.toLowerCase().includes(searchTerm),
+        );
+      const matchesPriceFrom =
+        priceFrom === "" || Number(product.price) >= Number(priceFrom);
+      const matchesPriceTo =
+        priceTo === "" || Number(product.price) <= Number(priceTo);
       const isAvailable = Number(product.quantity) > 0;
       const matchesAvailability =
         availabilityFilter === "all" ||
         (availabilityFilter === "available" && isAvailable) ||
         (availabilityFilter === "out" && !isAvailable);
 
-      return matchesCategory && matchesSearch && matchesAvailability;
+      return (
+        matchesCategory &&
+        matchesSearch &&
+        matchesPriceFrom &&
+        matchesPriceTo &&
+        matchesAvailability
+      );
     })
     .sort((first, second) => {
       if (sortBy === "price-low" || sortBy === "price-high") {
@@ -358,6 +370,15 @@ function SingleMarket() {
   };
 
   useEffect(() => {
+    const controller = new AbortController();
+    setMarketLoadState({ id, status: "loading", error: "" });
+    setSearch("");
+    setAvailabilityFilter("all");
+    setSortBy("name");
+    setPriceFrom("");
+    setPriceTo("");
+    setSelectedCategory("All");
+
     const fetchMarket = async () => {
       try {
         const token = localStorage.getItem("token");
@@ -370,20 +391,30 @@ function SingleMarket() {
               Authorization: `Bearer ${token}`,
               "Content-Type": "application/json",
             },
+            signal: controller.signal,
           },
         );
         if (!response.ok) {
-          throw new Error("Market not found or error fetching");
+          throw new Error("Unable to load this marketplace.");
         }
         const data = await response.json();
-        console.log(data);
         setMarket(data.market);
+        setMarketLoadState({ id, status: "loaded", error: "" });
       } catch (err) {
-        console.error(err.message);
+        if (err.name !== "AbortError") {
+          console.error(err.message);
+          setMarketLoadState({
+            id,
+            status: "error",
+            error: err.message || "Unable to load this marketplace.",
+          });
+        }
       }
     };
 
     fetchMarket();
+
+    return () => controller.abort();
   }, [id]);
 
   console.log(market);
@@ -391,14 +422,23 @@ function SingleMarket() {
   return (
     <section id="single_market_id">
       <header className="products_page_header">
-        <button
-          type="button"
-          className="add_product_button"
-          onClick={() => setShowCreateProduct(true)}
-        >
-          <FontAwesomeIcon icon={faPlus} />
-          <span>Add Product</span>
-        </button>
+        <div>
+          <p className="products_eyebrow">Marketplace inventory</p>
+          <h1>Products</h1>
+          <p className="products_subtitle">
+            Manage the products listed in this marketplace.
+          </p>
+        </div>
+        {marketProducts.length > 0 && (
+          <button
+            type="button"
+            className="add_product_button"
+            onClick={() => setShowCreateProduct(true)}
+          >
+            <FontAwesomeIcon icon={faPlus} />
+            <span>Add Product</span>
+          </button>
+        )}
       </header>
 
       <section
@@ -741,115 +781,258 @@ function SingleMarket() {
       <section id="display_my_products">
         <div className="products_section_heading">
           <div>
-            <h2>All products</h2>
+            <h2>Inventory</h2>
+            {marketProducts.length > 0 && (
+              <p>
+                {marketProducts.length}{" "}
+                {marketProducts.length === 1 ? "product" : "products"} in this
+                marketplace
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="product_toolbar">
-          <label className="my_search">
-            <FontAwesomeIcon icon={faSearch} />
-            <input
-              type="search"
-              placeholder="Search by product name..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              aria-label="Search products by name"
-            />
-          </label>
-
-          <label className="product_select_label">
-            <span>Availability</span>
-            <select
-              value={availabilityFilter}
-              onChange={(event) => setAvailabilityFilter(event.target.value)}
-              aria-label="Filter by availability"
-            >
-              <option value="all">All products</option>
-              <option value="available">Available</option>
-              <option value="out">Out of stock</option>
-            </select>
-          </label>
-
-          <label className="product_select_label">
-            <span>Sort by</span>
-            <select
-              value={sortBy}
-              onChange={(event) => setSortBy(event.target.value)}
-              aria-label="Sort products"
-            >
-              <option value="name">Name A–Z</option>
-              <option value="name-desc">Name Z–A</option>
-              <option value="price-low">Price: low to high</option>
-              <option value="price-high">Price: high to low</option>
-              <option value="stock-high">Stock: high to low</option>
-              <option value="stock-low">Stock: low to high</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="product_category_filters" role="group" aria-label="Filter by category">
-          {categories.map((category) => (
-            <button
-              type="button"
-              key={category}
-              className={selectedCategory === category ? "active_category" : ""}
-              aria-pressed={selectedCategory === category}
-              onClick={() => setSelectedCategory(category)}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        <section id="all_my_products">
-          {filteredProducts?.map((i, index) => {
-            const isAvailable = Number(i.quantity) > 0;
-            const layout =
-              productCardLayouts[index % productCardLayouts.length];
-
-            return (
-              <article
-                key={i.id}
-                className={`my_product my_product--${layout}`}
+        {marketLoadState.id !== id || marketLoadState.status === "loading" ? (
+          <p className="products_loading_state" role="status">
+            Loading marketplace products…
+          </p>
+        ) : marketLoadState.status === "error" ? (
+          <p className="products_loading_state" role="alert">
+            {marketLoadState.error}
+          </p>
+        ) : marketProducts.length === 0 ? (
+          <div className="products_workspace products_workspace--empty">
+            <div className="products_first_item_state">
+              <div className="products_empty_illustration" aria-hidden="true">
+                <FontAwesomeIcon icon={faBoxOpen} />
+                <span />
+              </div>
+              <p className="products_empty_eyebrow">A fresh start</p>
+              <h3>Your marketplace is waiting for its first product.</h3>
+              <p className="products_empty_description">
+                Add something you love selling and it will appear here, ready
+                for shoppers to discover.
+              </p>
+              <button
+                type="button"
+                className="add_product_button products_empty_cta"
+                onClick={() => setShowCreateProduct(true)}
               >
+                <FontAwesomeIcon icon={faPlus} />
+                <span>Add your first product</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="products_workspace">
+            <aside className="products_filter_sidebar" aria-label="Product filters">
+              <div className="filter_sidebar_heading">
+                <h3>Filters</h3>
                 <button
                   type="button"
-                  className="product_image_button"
-                  onClick={() => openProductDrawer(i)}
-                  aria-label={`View details for ${i.name}`}
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setPriceFrom("");
+                    setPriceTo("");
+                    setSortBy("name");
+                  }}
+                  disabled={
+                    selectedCategory === "All" &&
+                    priceFrom === "" &&
+                    priceTo === "" &&
+                    sortBy === "name"
+                  }
                 >
-                  <img src={getProductImage(i)} alt="" />
-                  <span
-                    className={`product_image_status product_availability ${
-                      isAvailable ? "available" : "out_of_stock"
-                    }`}
-                  >
-                    {isAvailable ? "Available" : "Out of stock"}
-                  </span>
-                  <span className="product_image_overlay">
-                    <span className="product_image_copy">
-                      <span className="product_name">{i.name}</span>
-                      <span className="product_price">
-                        ₦{Number(i.price).toLocaleString("en-NG")}
-                      </span>
-                    </span>
-                    <FontAwesomeIcon
-                      icon={faArrowUpRightFromSquare}
-                      aria-hidden="true"
-                    />
-                  </span>
+                  Reset
                 </button>
-              </article>
-            );
-          })}
-          {!filteredProducts.length && (
-            <p className="products_empty_state">
-              {marketProducts.length
-                ? "No products match your filters."
-                : "No products yet. Add a product to stock this marketplace."}
-            </p>
-          )}
-        </section>
+              </div>
+
+              <fieldset className="product_filter_group">
+                <legend>Category</legend>
+                <div className="product_category_filters">
+                  {categories.map((item) => (
+                    <button
+                      type="button"
+                      key={item}
+                      className={
+                        selectedCategory === item ? "active_category" : ""
+                      }
+                      aria-pressed={selectedCategory === item}
+                      onClick={() => setSelectedCategory(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="product_filter_group">
+                <legend>Price range</legend>
+                <div className="product_price_range">
+                  <label>
+                    <span>Min</span>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="0"
+                      value={priceFrom}
+                      onChange={(event) => setPriceFrom(event.target.value)}
+                      aria-label="Minimum price"
+                    />
+                  </label>
+                  <span className="price_range_separator">to</span>
+                  <label>
+                    <span>Max</span>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Any"
+                      value={priceTo}
+                      onChange={(event) => setPriceTo(event.target.value)}
+                      aria-label="Maximum price"
+                    />
+                  </label>
+                </div>
+              </fieldset>
+
+              <label className="product_filter_group product_sort_filter">
+                <span>Sort by</span>
+                <select
+                  value={sortBy}
+                  onChange={(event) => setSortBy(event.target.value)}
+                  aria-label="Sort products"
+                >
+                  <option value="name">Name A–Z</option>
+                  <option value="name-desc">Name Z–A</option>
+                  <option value="price-low">Price: low to high</option>
+                  <option value="price-high">Price: high to low</option>
+                  <option value="stock-high">Stock: high to low</option>
+                  <option value="stock-low">Stock: low to high</option>
+                </select>
+              </label>
+            </aside>
+
+            <div className="products_results">
+              <div className="product_toolbar">
+                <div
+                  className="inventory_status_tabs"
+                  role="group"
+                  aria-label="Filter by inventory status"
+                >
+                  {[
+                    { label: "All", value: "all", count: marketProducts.length },
+                    {
+                      label: "In Stock",
+                      value: "available",
+                      count: availableProducts.length,
+                    },
+                    {
+                      label: "Out of Stock",
+                      value: "out",
+                      count: outOfStockProducts.length,
+                    },
+                  ].map((option) => (
+                    <button
+                      type="button"
+                      key={option.value}
+                      className={
+                        availabilityFilter === option.value ? "selected" : ""
+                      }
+                      aria-pressed={availabilityFilter === option.value}
+                      onClick={() => setAvailabilityFilter(option.value)}
+                    >
+                      {option.label}
+                      <span>{option.count}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <label className="my_search">
+                  <FontAwesomeIcon icon={faSearch} />
+                  <input
+                    type="search"
+                    placeholder="Search products..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    aria-label="Search products in this marketplace"
+                  />
+                </label>
+              </div>
+
+              {filteredProducts.length > 0 ? (
+                <>
+                  <p className="products_result_count" aria-live="polite">
+                    Showing {filteredProducts.length} of {marketProducts.length}{" "}
+                    products
+                  </p>
+                  <section id="all_my_products">
+                    {filteredProducts.map((product) => {
+                      const isAvailable = Number(product.quantity) > 0;
+
+                      return (
+                        <article
+                          key={product.id}
+                          className="my_product my_product--standard"
+                        >
+                          <button
+                            type="button"
+                            className="product_image_button"
+                            onClick={() => openProductDrawer(product)}
+                            aria-label={`View details for ${product.name}`}
+                          >
+                            <img src={getProductImage(product)} alt="" />
+                            <span
+                              className={`product_image_status product_availability ${
+                                isAvailable ? "available" : "out_of_stock"
+                              }`}
+                            >
+                              {isAvailable ? "Available" : "Out of stock"}
+                            </span>
+                            <span className="product_image_overlay">
+                              <span className="product_image_copy">
+                                <span className="product_name">
+                                  {product.name}
+                                </span>
+                                <span className="product_price">
+                                  ₦
+                                  {Number(product.price).toLocaleString("en-NG")}
+                                </span>
+                              </span>
+                              <FontAwesomeIcon
+                                icon={faArrowUpRightFromSquare}
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </button>
+                        </article>
+                      );
+                    })}
+                  </section>
+                </>
+              ) : (
+                <div className="products_no_results">
+                  <h3>No products found</h3>
+                  <p>
+                    Try changing your search or filters to see more products.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch("");
+                      setAvailabilityFilter("all");
+                      setSelectedCategory("All");
+                      setPriceFrom("");
+                      setPriceTo("");
+                      setSortBy("name");
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </section>
       {showProductDrawer && viewProduct && (
         <div className="product_drawer_overlay" onClick={closeProductDrawer}>

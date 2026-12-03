@@ -2025,6 +2025,501 @@
   }
 }
 
+/* Marketplace inventory workspace */
+#single_market_id .products_page_header {
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+#single_market_id .products_page_header h1 {
+  color: #f8f5fb;
+}
+
+#single_market_id .products_eyebrow {
+  color: #c4a4e6;
+}
+
+#single_market_id .products_page_header .add_product_button {
+  margin-top: 0;
+}
+
+#single_market_id .products_section_heading {
+  margin-bottom: 18px;
+}
+
+#single_market_id .products_section_heading h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+
+#single_market_id .products_section_heading p {
+  margin-top: 5px;
+}
+
+#single_market_id .products_workspace {
+  display: grid;
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 34px);
+}
+
+#single_market_id .products_workspace--empty {
+  display: block;
+}
+
+#single_market_id .products_filter_sidebar {
+  min-width: 0;
+  padding: 0 20px 10px 0;
+  border-right: 1px solid #342e3a;
+}
+
+#single_market_id .filter_sidebar_heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 17px;
+}
+
+#single_market_id .filter_sidebar_heading h3 {
+  margin: 0;
+  color: #f5f0f8;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+#single_market_id .filter_sidebar_heading button {
+  padding: 4px 0;
+  color: #c9a7e9;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#single_market_id .filter_sidebar_heading button:disabled {
+  color: #77717d;
+  cursor: default;
+}
+
+#single_market_id .product_filter_group {
+  min-width: 0;
+  margin: 0;
+  padding: 17px 0;
+  border: 0;
+  border-top: 1px solid #342e3a;
+}
+
+#single_market_id .product_filter_group legend,
+#single_market_id .product_filter_group > span {
+  display: block;
+  width: 100%;
+  margin: 0 0 11px;
+  padding: 0;
+  color: #d7d1dc;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#single_market_id .product_category_filters {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+
+#single_market_id .product_category_filters button {
+  min-height: 34px;
+  padding: 0 9px;
+  color: #c7c0ce;
+  border-color: transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: left;
+}
+
+#single_market_id .product_category_filters button:hover {
+  color: #fff;
+  background: #1d1823;
+  border-color: transparent;
+}
+
+#single_market_id .product_category_filters button.active_category {
+  color: #f3e5ff;
+  background: #2b1d39;
+  border-color: transparent;
+}
+
+#single_market_id .product_price_range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 7px;
+}
+
+#single_market_id .product_price_range label {
+  display: grid;
+  gap: 6px;
+  color: #a9a1b1;
+  font-size: 10px;
+}
+
+#single_market_id .product_price_range input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  color: #f8f5fb;
+  background: #111;
+  border: 1px solid #403a47;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+}
+
+#single_market_id .product_price_range input:focus {
+  border-color: #a86bd7;
+  outline: none;
+}
+
+#single_market_id .price_range_separator {
+  padding-bottom: 10px;
+  color: #89818f;
+  font-size: 11px;
+}
+
+#single_market_id .product_sort_filter {
+  display: block;
+}
+
+#single_market_id .product_sort_filter select {
+  width: 100%;
+  height: 38px;
+  padding: 0 9px;
+  color: #f3eff6;
+  background: #111;
+  border: 1px solid #403a47;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 11px;
+}
+
+#single_market_id .products_results {
+  min-width: 0;
+}
+
+#single_market_id .product_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 14px;
+}
+
+#single_market_id .inventory_status_tabs {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+#single_market_id .inventory_status_tabs button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  color: #bfb8c8;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s, background-color 0.18s, border-color 0.18s;
+}
+
+#single_market_id .inventory_status_tabs button:hover {
+  color: #f8f4fb;
+  background: #19151e;
+}
+
+#single_market_id .inventory_status_tabs button.selected {
+  color: #f2e5ff;
+  background: #2b1d39;
+  border-color: #583d70;
+}
+
+#single_market_id .inventory_status_tabs button span {
+  color: #a49baa;
+  font-size: 10px;
+}
+
+#single_market_id .inventory_status_tabs button.selected span {
+  color: #d8b8f5;
+}
+
+#single_market_id .product_toolbar .my_search {
+  flex: 0 1 270px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-color: #403a47;
+  border-radius: 6px;
+  background: #111;
+}
+
+#single_market_id .product_toolbar .my_search svg {
+  color: #aaa1b2;
+  font-size: 12px;
+}
+
+#single_market_id .product_toolbar .my_search input {
+  font-size: 12px;
+}
+
+#single_market_id .products_result_count {
+  margin: 0 0 12px;
+  color: #9e96a7;
+  font-size: 11px;
+}
+
+#single_market_id #all_my_products {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  grid-auto-flow: row;
+  align-items: start;
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+#single_market_id .my_product--feature,
+#single_market_id .my_product--wide {
+  grid-column: auto;
+}
+
+#single_market_id .my_product > .product_image_button,
+#single_market_id .my_product--feature > .product_image_button,
+#single_market_id .my_product--wide > .product_image_button,
+#single_market_id .my_product--standard > .product_image_button,
+#single_market_id .my_product--portrait > .product_image_button {
+  aspect-ratio: 0.86 / 1;
+  border-radius: 8px;
+}
+
+#single_market_id .products_first_item_state {
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 24px;
+  text-align: center;
+}
+
+#single_market_id .products_empty_illustration {
+  position: relative;
+  display: grid;
+  width: 88px;
+  height: 88px;
+  place-items: center;
+  margin-bottom: 23px;
+  color: #d8b8f2;
+  background: #241a2e;
+  border: 1px solid #473456;
+  border-radius: 24px;
+}
+
+#single_market_id .products_empty_illustration svg {
+  z-index: 1;
+  font-size: 34px;
+}
+
+#single_market_id .products_empty_illustration span {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background: #a66bd5;
+  border: 4px solid #09070c;
+  border-radius: 50%;
+}
+
+#single_market_id .products_empty_eyebrow {
+  margin: 0 0 9px;
+  color: #c69be8;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#single_market_id .products_first_item_state h3 {
+  max-width: 450px;
+  margin: 0;
+  color: #f8f4fb;
+  font-size: clamp(21px, 2.4vw, 27px);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+#single_market_id .products_empty_description {
+  max-width: 390px;
+  margin: 11px 0 23px;
+  color: #b4acbc;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+#single_market_id .products_empty_cta {
+  margin: 0;
+}
+
+#single_market_id .products_no_results {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 18px;
+  text-align: center;
+}
+
+#single_market_id .products_no_results h3 {
+  margin: 0;
+  color: #f5f0f8;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#single_market_id .products_no_results p {
+  margin: 8px 0 16px;
+  color: #aaa2b2;
+  font-size: 12px;
+}
+
+#single_market_id .products_no_results button {
+  min-height: 35px;
+  padding: 0 12px;
+  color: #e4c9fa;
+  background: transparent;
+  border: 1px solid #604775;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#single_market_id .products_no_results button:hover {
+  color: #fff;
+  background: #2b1d39;
+}
+
+#single_market_id .products_loading_state {
+  margin: 0;
+  padding: 32px 0;
+  color: #b4acbc;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  #single_market_id .products_workspace {
+    grid-template-columns: minmax(165px, 190px) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #single_market_id .products_filter_sidebar {
+    padding-right: 14px;
+  }
+
+  #single_market_id .product_toolbar {
+    flex-wrap: wrap;
+  }
+
+  #single_market_id .product_toolbar .my_search {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  #single_market_id #all_my_products {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  #single_market_id .products_page_header {
+    align-items: flex-start;
+  }
+
+  #single_market_id .products_workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #single_market_id .products_filter_sidebar {
+    padding: 0 0 12px;
+    border-right: 0;
+    border-bottom: 1px solid #342e3a;
+  }
+
+  #single_market_id .product_filter_group {
+    padding: 12px 0;
+  }
+
+  #single_market_id .product_category_filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #single_market_id .product_price_range {
+    max-width: 270px;
+  }
+
+  #single_market_id .product_toolbar {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  #single_market_id .inventory_status_tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  #single_market_id .inventory_status_tabs button {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+
+  #single_market_id .products_first_item_state {
+    min-height: 390px;
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  #single_market_id .products_page_header {
+    gap: 8px;
+  }
+
+  #single_market_id .products_page_header h1 {
+    font-size: 24px;
+  }
+
+  #single_market_id .products_page_header .products_subtitle {
+    max-width: 220px;
+    font-size: 11px;
+  }
+
+  #single_market_id .products_page_header .add_product_button {
+    min-height: 36px;
+    padding-inline: 9px;
+    font-size: 10px;
+  }
+
+  #single_market_id #all_my_products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #single_market_id *,
   #single_market_id *::before,
