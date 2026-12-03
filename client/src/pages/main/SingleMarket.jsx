@@ -391,15 +391,6 @@ function SingleMarket() {
   return (
     <section id="single_market_id">
       <header className="products_page_header">
-        <div>
-          <p className="products_eyebrow">
-            INVENTORY{market?.name ? ` / ${market.name}` : ""}
-          </p>
-          <h1>Products</h1>
-          <p className="products_subtitle">
-            Manage your marketplace inventory.
-          </p>
-        </div>
         <button
           type="button"
           className="add_product_button"
