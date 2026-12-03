@@ -1,7 +1,7 @@
 import {
-  faArrowUpRightFromSquare,
   faBoxOpen,
   faEdit,
+  faFilter,
   faPlus,
   faSearch,
   faTrashCan,
@@ -57,10 +57,14 @@ function SingleMarket() {
         .filter((productCategory) => Boolean(productCategory)),
     ),
   ];
-  const categories = [
-    "All",
-    ...productCategories,
-  ];
+  const categories = ["All", ...productCategories];
+  const categoryCounts = new Map(
+    productCategories.map((productCategory) => [
+      productCategory,
+      marketProducts.filter((product) => product.category === productCategory)
+        .length,
+    ]),
+  );
   const editCategories = [...new Set([...categories_box, ...productCategories])];
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [name, setName] = useState("");
@@ -807,7 +811,10 @@ function SingleMarket() {
           <div className="products_workspace">
             <aside className="products_filter_sidebar" aria-label="Product filters">
               <div className="filter_sidebar_heading">
-                <h3>Filters</h3>
+                <h3>
+                  <FontAwesomeIcon icon={faFilter} aria-hidden="true" />
+                  Filters
+                </h3>
                 <button
                   type="button"
                   onClick={() => {
@@ -840,7 +847,13 @@ function SingleMarket() {
                       aria-pressed={selectedCategory === item}
                       onClick={() => setSelectedCategory(item)}
                     >
+                      <span className="category_filter_check" aria-hidden="true" />
                       {item}
+                      <span className="category_filter_count">
+                        {item === "All"
+                          ? marketProducts.length
+                          : categoryCounts.get(item) ?? 0}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -875,21 +888,6 @@ function SingleMarket() {
                 </div>
               </fieldset>
 
-              <label className="product_filter_group product_sort_filter">
-                <span>Sort by</span>
-                <select
-                  value={sortBy}
-                  onChange={(event) => setSortBy(event.target.value)}
-                  aria-label="Sort products"
-                >
-                  <option value="name">Name A–Z</option>
-                  <option value="name-desc">Name Z–A</option>
-                  <option value="price-low">Price: low to high</option>
-                  <option value="price-high">Price: high to low</option>
-                  <option value="stock-high">Stock: high to low</option>
-                  <option value="stock-low">Stock: low to high</option>
-                </select>
-              </label>
             </aside>
 
             <div className="products_results">
@@ -927,16 +925,33 @@ function SingleMarket() {
                   ))}
                 </div>
 
-                <label className="my_search">
-                  <FontAwesomeIcon icon={faSearch} />
-                  <input
-                    type="search"
-                    placeholder="Search products..."
-                    value={search}
-                    onChange={(event) => setSearch(event.target.value)}
-                    aria-label="Search products in this marketplace"
-                  />
-                </label>
+                <div className="product_toolbar_actions">
+                  <label className="product_sort_filter">
+                    <span>Sort by</span>
+                    <select
+                      value={sortBy}
+                      onChange={(event) => setSortBy(event.target.value)}
+                      aria-label="Sort products"
+                    >
+                      <option value="name">Name A–Z</option>
+                      <option value="name-desc">Name Z–A</option>
+                      <option value="price-low">Price: low to high</option>
+                      <option value="price-high">Price: high to low</option>
+                      <option value="stock-high">Stock: high to low</option>
+                      <option value="stock-low">Stock: low to high</option>
+                    </select>
+                  </label>
+                  <label className="my_search">
+                    <FontAwesomeIcon icon={faSearch} />
+                    <input
+                      type="search"
+                      placeholder="Search products..."
+                      value={search}
+                      onChange={(event) => setSearch(event.target.value)}
+                      aria-label="Search products in this marketplace"
+                    />
+                  </label>
+                </div>
               </div>
 
               {filteredProducts.length > 0 ? (
@@ -968,22 +983,23 @@ function SingleMarket() {
                             >
                               {isAvailable ? "Available" : "Out of stock"}
                             </span>
-                            <span className="product_image_overlay">
-                              <span className="product_image_copy">
-                                <span className="product_name">
-                                  {product.name}
-                                </span>
-                                <span className="product_price">
-                                  ₦
-                                  {Number(product.price).toLocaleString("en-NG")}
-                                </span>
-                              </span>
-                              <FontAwesomeIcon
-                                icon={faArrowUpRightFromSquare}
-                                aria-hidden="true"
-                              />
-                            </span>
                           </button>
+                          <div className="product_card_info">
+                            <span className="product_card_category">
+                              {product.category || "Uncategorised"}
+                            </span>
+                            <h3>{product.name}</h3>
+                            <div className="product_card_footer">
+                              <strong>
+                                ₦{Number(product.price).toLocaleString("en-NG")}
+                              </strong>
+                              <span>
+                                {Number(product.quantity) > 0
+                                  ? `${product.quantity} in stock`
+                                  : "Out of stock"}
+                              </span>
+                            </div>
+                          </div>
                         </article>
                       );
                     })}
