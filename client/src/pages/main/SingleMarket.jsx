@@ -1,9 +1,11 @@
 import {
   faBoxOpen,
   faEdit,
+  faFilter,
   faPlus,
   faSearch,
   faTrashCan,
+  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useRef, useState } from "react";
@@ -43,16 +45,24 @@ function SingleMarket() {
   });
   const [search, setSearch] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [showCategoryFilter, setShowCategoryFilter] = useState(false);
   const isMarketplaceLoaded =
     marketLoadState.id === id && marketLoadState.status === "loaded";
   const marketProducts = isMarketplaceLoaded ? market?.products ?? [] : [];
   const productCategories = [
-    ...new Set(
+    ...new Map(
       marketProducts
-        .map((product) => product.category)
-        .filter((productCategory) => Boolean(productCategory)),
-    ),
-  ];
+        .map((product) =>
+          typeof product.category === "string" ? product.category.trim() : "",
+        )
+        .filter(Boolean)
+        .map((productCategory) => [
+          productCategory.toLowerCase(),
+          productCategory,
+        ]),
+    ).values(),
+  ].sort((first, second) => first.localeCompare(second));
   const editCategories = [...new Set([...categories_box, ...productCategories])];
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [name, setName] = useState("");
@@ -87,14 +97,22 @@ function SingleMarket() {
         availabilityFilter === "all" ||
         (availabilityFilter === "available" && isAvailable) ||
         (availabilityFilter === "out" && !isAvailable);
+      const matchesCategory =
+        !categoryFilter ||
+        String(product.category ?? "")
+          .trim()
+          .toLowerCase() === categoryFilter.toLowerCase();
 
-      return matchesSearch && matchesAvailability;
+      return matchesSearch && matchesAvailability && matchesCategory;
     });
 
   const [showProductDrawer, setShowProductDrawer] = useState(false);
   const [viewProduct, setViewProduct] = useState(null);
   const productDrawerRef = useRef(null);
   const productDrawerCloseRef = useRef(null);
+  const productFilterRef = useRef(null);
+  const productFilterCloseRef = useRef(null);
+  const productFilterTriggerRef = useRef(null);
 
   const openProductDrawer = (product) => {
     setViewProduct(product);
@@ -153,6 +171,57 @@ function SingleMarket() {
       previousFocus?.focus?.();
     };
   }, [showProductDrawer]);
+
+  useEffect(() => {
+    if (!showCategoryFilter) {
+      return;
+    }
+
+    const previousFocus = document.activeElement;
+    const mainContent = document.getElementById("main_content");
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousContentOverflow = mainContent?.style.overflowY;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowCategoryFilter(false);
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const focusableElements = productFilterRef.current?.querySelectorAll(
+        'button:not([disabled])',
+      );
+      const firstElement = focusableElements?.[0];
+      const lastElement = focusableElements?.[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement?.focus();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    if (mainContent) {
+      mainContent.style.overflowY = "hidden";
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    productFilterCloseRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      if (mainContent) {
+        mainContent.style.overflowY = previousContentOverflow;
+      }
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus?.();
+    };
+  }, [showCategoryFilter]);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -341,6 +410,8 @@ function SingleMarket() {
     setMarketLoadState({ id, status: "loading", error: "" });
     setSearch("");
     setAvailabilityFilter("all");
+    setCategoryFilter("");
+    setShowCategoryFilter(false);
 
     const fetchMarket = async () => {
       try {
@@ -869,28 +940,52 @@ function SingleMarket() {
           <div className="products_workspace">
             <div className="products_results">
               <div className="product_toolbar">
-                <div
-                  className="inventory_status_tabs"
-                  role="group"
-                  aria-label="Filter by inventory status"
-                >
-                  {[
-                    { label: "All", value: "all" },
-                    { label: "In Stock", value: "available" },
-                    { label: "Out of Stock", value: "out" },
-                  ].map((option) => (
-                    <button
-                      type="button"
-                      key={option.value}
-                      className={
-                        availabilityFilter === option.value ? "selected" : ""
-                      }
-                      aria-pressed={availabilityFilter === option.value}
-                      onClick={() => setAvailabilityFilter(option.value)}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
+                <div className="product_toolbar_filters">
+                  <button
+                    ref={productFilterTriggerRef}
+                    type="button"
+                    className="product_filter_trigger"
+                    aria-label={
+                      categoryFilter
+                        ? `Filter products, ${categoryFilter} selected`
+                        : "Filter products by category"
+                    }
+                    aria-expanded={showCategoryFilter}
+                    aria-controls="product_category_filter_panel"
+                    onClick={() => setShowCategoryFilter(true)}
+                  >
+                    <FontAwesomeIcon icon={faFilter} aria-hidden="true" />
+                    <span>Filter</span>
+                    {categoryFilter && (
+                      <span className="product_filter_active_count" aria-hidden="true">
+                        1
+                      </span>
+                    )}
+                  </button>
+
+                  <div
+                    className="inventory_status_tabs"
+                    role="group"
+                    aria-label="Filter by inventory status"
+                  >
+                    {[
+                      { label: "All", value: "all" },
+                      { label: "In Stock", value: "available" },
+                      { label: "Out of Stock", value: "out" },
+                    ].map((option) => (
+                      <button
+                        type="button"
+                        key={option.value}
+                        className={
+                          availabilityFilter === option.value ? "selected" : ""
+                        }
+                        aria-pressed={availabilityFilter === option.value}
+                        onClick={() => setAvailabilityFilter(option.value)}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="product_toolbar_actions">
@@ -905,6 +1000,121 @@ function SingleMarket() {
                     />
                   </label>
                 </div>
+              </div>
+
+              <div
+                className={`product_filter_layer${showCategoryFilter ? " is-open" : ""}`}
+                role="presentation"
+                aria-hidden={!showCategoryFilter}
+                inert={!showCategoryFilter}
+                onClick={(event) => {
+                  if (event.target === event.currentTarget) {
+                    setShowCategoryFilter(false);
+                  }
+                }}
+              >
+                <aside
+                  ref={productFilterRef}
+                  id="product_category_filter_panel"
+                  className="product_filter_panel"
+                  role="dialog"
+                  aria-modal={showCategoryFilter ? "true" : undefined}
+                  aria-labelledby="product_filter_heading"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <header className="product_filter_header">
+                    <div>
+                      <span className="product_filter_eyebrow">YOUR INVENTORY</span>
+                      <h2 id="product_filter_heading">Filter products</h2>
+                    </div>
+                    <button
+                      ref={productFilterCloseRef}
+                      type="button"
+                      className="product_filter_close"
+                      aria-label="Close product filters"
+                      onClick={() => setShowCategoryFilter(false)}
+                    >
+                      <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+                    </button>
+                  </header>
+
+                  <div className="product_filter_content">
+                    <div className="product_filter_group_heading">
+                      <h3>Category</h3>
+                      <span>{productCategories.length} available</span>
+                    </div>
+                    <div
+                      className="product_filter_category_list"
+                      role="group"
+                      aria-label="Filter products by category"
+                    >
+                      <button
+                        type="button"
+                        className={`product_filter_category${categoryFilter ? "" : " is-selected"}`}
+                        aria-pressed={!categoryFilter}
+                        onClick={() => setCategoryFilter("")}
+                      >
+                        <span className="product_filter_radio" aria-hidden="true" />
+                        <span className="product_filter_category_name">
+                          All products
+                        </span>
+                        <span className="product_filter_category_count">
+                          {marketProducts.length}
+                        </span>
+                      </button>
+                      {productCategories.map((productCategory) => {
+                        const categoryCount = marketProducts.filter(
+                          (product) =>
+                            String(product.category ?? "")
+                              .trim()
+                              .toLowerCase() === productCategory.toLowerCase(),
+                        ).length;
+                        const isSelected =
+                          categoryFilter.toLowerCase() ===
+                          productCategory.toLowerCase();
+
+                        return (
+                          <button
+                            type="button"
+                            key={productCategory}
+                            className={`product_filter_category${isSelected ? " is-selected" : ""}`}
+                            aria-pressed={isSelected}
+                            onClick={() => setCategoryFilter(productCategory)}
+                          >
+                            <span
+                              className="product_filter_radio"
+                              aria-hidden="true"
+                            />
+                            <span className="product_filter_category_name">
+                              {productCategory}
+                            </span>
+                            <span className="product_filter_category_count">
+                              {categoryCount}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <footer className="product_filter_footer">
+                    <button
+                      type="button"
+                      className="product_filter_reset"
+                      disabled={!categoryFilter}
+                      onClick={() => setCategoryFilter("")}
+                    >
+                      Clear category
+                    </button>
+                    <button
+                      type="button"
+                      className="product_filter_done"
+                      onClick={() => setShowCategoryFilter(false)}
+                    >
+                      Done
+                    </button>
+                  </footer>
+                </aside>
               </div>
 
               {filteredProducts.length > 0 ? (
@@ -976,17 +1186,18 @@ function SingleMarket() {
                 <div className="products_no_results">
                   <h3>No products found</h3>
                   <p>
-                    Try changing your search or inventory selection to see more
-                    products.
+                    Try changing your search, category, or inventory selection
+                    to see more products.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setSearch("");
                       setAvailabilityFilter("all");
+                      setCategoryFilter("");
                     }}
                   >
-                    Clear search and selection
+                    Clear search and filters
                   </button>
                 </div>
               )}
