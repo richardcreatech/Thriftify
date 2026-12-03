@@ -1,7 +1,10 @@
 import {
   faBoxOpen,
+  faChevronLeft,
+  faChevronRight,
   faEdit,
   faFilter,
+  faImage,
   faPlus,
   faSearch,
   faTrashCan,
@@ -32,6 +35,21 @@ const getProductImage = (product) =>
   product?.images?.find((image) => image.is_primary)?.image_url ??
   product?.images?.[0]?.image_url ??
   market_icon;
+
+const getProductImages = (product) =>
+  Array.isArray(product?.images)
+    ? product.images
+        .filter(
+          (image) =>
+            typeof image?.image_url === "string" && image.image_url.trim(),
+        )
+        .slice()
+        .sort(
+          (first, second) =>
+            Number(first.display_order ?? 0) -
+            Number(second.display_order ?? 0),
+        )
+    : [];
 
 function SingleMarket() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -112,8 +130,21 @@ function SingleMarket() {
 
   const [showProductDrawer, setShowProductDrawer] = useState(false);
   const [viewProduct, setViewProduct] = useState(null);
+  const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0);
+  const [isClosingProductDrawer, setIsClosingProductDrawer] = useState(false);
+  const drawerImages = getProductImages(viewProduct);
+  const activeDrawerImageIndex =
+    drawerImages.length > 0
+      ? Math.min(selectedProductImageIndex, drawerImages.length - 1)
+      : 0;
+  const activeDrawerImage = drawerImages[activeDrawerImageIndex];
+  const isDrawerProductAvailable = Number(viewProduct?.quantity) > 0;
+  const formattedDrawerPrice = Number(viewProduct?.price).toLocaleString(
+    "en-NG",
+  );
   const productDrawerRef = useRef(null);
   const productDrawerCloseRef = useRef(null);
+  const productDrawerCloseTimeoutRef = useRef(null);
   const productFilterRef = useRef(null);
   const productFilterCloseRef = useRef(null);
   const productFilterTriggerRef = useRef(null);
@@ -126,17 +157,44 @@ function SingleMarket() {
       pendingEditImagesRef.current.forEach(({ preview }) =>
         URL.revokeObjectURL(preview),
       );
+      if (productDrawerCloseTimeoutRef.current !== null) {
+        window.clearTimeout(productDrawerCloseTimeoutRef.current);
+      }
     },
     [],
   );
 
   const openProductDrawer = (product) => {
+    if (productDrawerCloseTimeoutRef.current !== null) {
+      window.clearTimeout(productDrawerCloseTimeoutRef.current);
+      productDrawerCloseTimeoutRef.current = null;
+    }
+    const images = getProductImages(product);
+    const primaryImageIndex = images.findIndex((image) => image.is_primary);
     setViewProduct(product);
+    setSelectedProductImageIndex(Math.max(primaryImageIndex, 0));
+    setIsClosingProductDrawer(false);
     setShowProductDrawer(true);
   };
 
-  const closeProductDrawer = () => {
-    setShowProductDrawer(false);
+  const closeProductDrawer = (afterClose) => {
+    if (productDrawerCloseTimeoutRef.current !== null) {
+      return;
+    }
+
+    setIsClosingProductDrawer(true);
+    const prefersReducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    )?.matches;
+    const closeDuration = prefersReducedMotion ? 0 : 220;
+    productDrawerCloseTimeoutRef.current = window.setTimeout(() => {
+      productDrawerCloseTimeoutRef.current = null;
+      setIsClosingProductDrawer(false);
+      setShowProductDrawer(false);
+      if (typeof afterClose === "function") {
+        afterClose();
+      }
+    }, closeDuration);
   };
 
   useEffect(() => {
@@ -150,7 +208,24 @@ function SingleMarket() {
     const previousContentOverflow = mainContent?.style.overflowY;
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setShowProductDrawer(false);
+        closeProductDrawer();
+        return;
+      }
+
+      if (drawerImages.length > 1 && event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSelectedProductImageIndex(
+          (currentIndex) =>
+            (currentIndex - 1 + drawerImages.length) % drawerImages.length,
+        );
+        return;
+      }
+
+      if (drawerImages.length > 1 && event.key === "ArrowRight") {
+        event.preventDefault();
+        setSelectedProductImageIndex(
+          (currentIndex) => (currentIndex + 1) % drawerImages.length,
+        );
         return;
       }
 
@@ -187,6 +262,24 @@ function SingleMarket() {
       previousFocus?.focus?.();
     };
   }, [showProductDrawer]);
+
+  useEffect(() => {
+    if (!showProductDrawer || drawerImages.length < 2) {
+      return;
+    }
+
+    const activeThumbnail = productDrawerRef.current?.querySelector(
+      `[data-gallery-index="${activeDrawerImageIndex}"]`,
+    );
+    const prefersReducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    )?.matches;
+    activeThumbnail?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "nearest",
+      inline: "center",
+    });
+  }, [activeDrawerImageIndex, drawerImages.length, showProductDrawer]);
 
   useEffect(() => {
     if (!showCategoryFilter) {
@@ -1427,18 +1520,25 @@ function SingleMarket() {
         )}
       </section>
       {showProductDrawer && viewProduct && (
-        <div className="product_drawer_overlay" onClick={closeProductDrawer}>
+        <div
+          className={`product_drawer_overlay${isClosingProductDrawer ? " is-closing" : ""}`}
+          onClick={closeProductDrawer}
+        >
           <aside
             ref={productDrawerRef}
-            className="product_drawer"
+            className={`product_drawer${isClosingProductDrawer ? " is-closing" : ""}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="drawer_product_name"
             onClick={(e) => e.stopPropagation()}
           >
             <header className="product_drawer_header">
-              <span>PRODUCT DETAILS</span>
-
+              <div className="product_drawer_heading">
+                <span>PRODUCT SHOWCASE</span>
+                <span className="product_drawer_heading_note">
+                  Your listing, up close
+                </span>
+              </div>
               <button
                 ref={productDrawerCloseRef}
                 type="button"
@@ -1446,54 +1546,146 @@ function SingleMarket() {
                 onClick={closeProductDrawer}
                 aria-label="Close product details"
               >
-                &times;
+                <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
               </button>
             </header>
 
             <div className="product_drawer_content">
-              <div className="drawer_product_image">
-                <img
-                  src={getProductImage(viewProduct)}
-                  alt={viewProduct.name}
-                />
-              </div>
+              <section
+                className="drawer_gallery"
+                aria-label="Product image gallery"
+              >
+                <div className="drawer_gallery_stage">
+                  {activeDrawerImage ? (
+                    <img
+                      key={
+                        activeDrawerImage.id ??
+                        `${activeDrawerImage.image_url}-${activeDrawerImageIndex}`
+                      }
+                      className="drawer_gallery_image"
+                      src={activeDrawerImage.image_url}
+                      alt={`${viewProduct.name}, image ${activeDrawerImageIndex + 1} of ${drawerImages.length}`}
+                    />
+                  ) : (
+                    <div
+                      className="drawer_gallery_empty"
+                      role="img"
+                      aria-label="No product images available"
+                    >
+                      <FontAwesomeIcon icon={faImage} aria-hidden="true" />
+                      <span>No images added yet</span>
+                    </div>
+                  )}
+
+                  {drawerImages.length > 0 && (
+                    <span
+                      className="drawer_gallery_counter"
+                      aria-live="polite"
+                      aria-atomic="true"
+                    >
+                      {String(activeDrawerImageIndex + 1).padStart(2, "0")}
+                      <span aria-hidden="true"> / </span>
+                      {String(drawerImages.length).padStart(2, "0")}
+                    </span>
+                  )}
+
+                  {drawerImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="drawer_gallery_nav drawer_gallery_nav--previous"
+                        aria-label="Show previous product image"
+                        onClick={() =>
+                          setSelectedProductImageIndex(
+                            (currentIndex) =>
+                              (currentIndex - 1 + drawerImages.length) %
+                              drawerImages.length,
+                          )
+                        }
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronLeft}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        className="drawer_gallery_nav drawer_gallery_nav--next"
+                        aria-label="Show next product image"
+                        onClick={() =>
+                          setSelectedProductImageIndex(
+                            (currentIndex) =>
+                              (currentIndex + 1) % drawerImages.length,
+                          )
+                        }
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {drawerImages.length > 0 && (
+                  <div
+                    className="drawer_gallery_thumbnails"
+                    role="group"
+                    aria-label="Choose a product image"
+                  >
+                    {drawerImages.map((image, index) => (
+                      <button
+                        key={image.id ?? image.image_url}
+                        type="button"
+                        className={`drawer_gallery_thumbnail${index === activeDrawerImageIndex ? " is-active" : ""}`}
+                        data-gallery-index={index}
+                        aria-label={`Show product image ${index + 1} of ${drawerImages.length}`}
+                        aria-pressed={index === activeDrawerImageIndex}
+                        onClick={() => setSelectedProductImageIndex(index)}
+                      >
+                        <img src={image.image_url} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </section>
 
               <div className="drawer_product_info">
-                <span className="drawer_category">
-                  {viewProduct.category || "Uncategorised"}
-                </span>
+                <div className="drawer_product_tags">
+                  <span className="drawer_category">
+                    {viewProduct.category || "Uncategorised"}
+                  </span>
+                  {viewProduct.condition && (
+                    <span className="drawer_condition">
+                      {viewProduct.condition}
+                    </span>
+                  )}
+                </div>
 
                 <h2 id="drawer_product_name">{viewProduct.name}</h2>
 
                 <p className="drawer_price">
-                  ₦{Number(viewProduct.price).toLocaleString("en-NG")}
+                  ₦{formattedDrawerPrice}
                 </p>
 
                 <div className="drawer_divider" />
 
-                <div className="drawer_field">
-                  <span>Available quantity</span>
-                  <strong>{viewProduct.quantity ?? "—"}</strong>
-                </div>
-
-                <div className="drawer_field">
-                  <span>Status</span>
-                  <strong
-                    className={`product_availability ${
-                      Number(viewProduct.quantity) > 0
-                        ? "available"
-                        : "out_of_stock"
-                    }`}
-                  >
-                    {Number(viewProduct.quantity) > 0
-                      ? "Available"
-                      : "Out of stock"}
-                  </strong>
-                </div>
-
-                <div className="drawer_field">
-                  <span>Condition</span>
-                  <strong>{viewProduct.condition || "—"}</strong>
+                <div className="drawer_stock_summary">
+                  <span
+                    className={`drawer_stock_dot${isDrawerProductAvailable ? " is-available" : " is-out-of-stock"}`}
+                    aria-hidden="true"
+                  />
+                  <div className="drawer_stock_copy">
+                    <span>Inventory status</span>
+                    <strong>
+                      {isDrawerProductAvailable ? "In stock" : "Out of stock"}
+                    </strong>
+                  </div>
+                  <div className="drawer_quantity">
+                    <strong>{viewProduct.quantity ?? "—"}</strong>
+                    <span>available</span>
+                  </div>
                 </div>
 
                 <div className="drawer_description">
@@ -1511,10 +1703,9 @@ function SingleMarket() {
               <button
                 type="button"
                 className="drawer_edit_button"
-                onClick={() => {
-                  closeProductDrawer();
-                  handleEditProduct(viewProduct);
-                }}
+                onClick={() =>
+                  closeProductDrawer(() => handleEditProduct(viewProduct))
+                }
               >
                 <FontAwesomeIcon icon={faEdit} />
                 Edit product
@@ -1523,11 +1714,12 @@ function SingleMarket() {
               <button
                 type="button"
                 className="drawer_delete_button"
-                onClick={() => {
-                  setProductToDelete(viewProduct);
-                  closeProductDrawer();
-                  setShowDeleteModal(true);
-                }}
+                onClick={() =>
+                  closeProductDrawer(() => {
+                    setProductToDelete(viewProduct);
+                    setShowDeleteModal(true);
+                  })
+                }
               >
                 <FontAwesomeIcon icon={faTrashCan} />
                 Delete product
