@@ -3292,33 +3292,33 @@
   bottom: 32px;
   left: max(
     calc(var(--dashboard-sidebar-width) + 24px),
-    calc(100vw - 32px - clamp(16px, 3vw, 42px) - 56px)
+    calc(100vw - 32px - clamp(16px, 3vw, 42px) - 44px)
   );
   display: grid;
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 40px;
   place-items: center;
   padding: 0;
   color: #fff;
-  background: #923cff;
-  border: 1px solid #b36bff;
-  border-radius: 50%;
-  box-shadow: 0 8px 24px rgb(146 60 255 / 28%);
+  background: #8052ad;
+  border: 1px solid #9770bb;
+  border-radius: 8px;
+  box-shadow: 0 3px 9px rgb(0 0 0 / 20%);
   cursor: pointer;
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    background-color 180ms ease;
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
 }
 
 #single_market_id .add_product_fab svg {
-  font-size: 21px;
+  font-size: 15px;
 }
 
 #single_market_id .add_product_fab:hover {
-  background: #a64cff;
-  box-shadow: 0 10px 30px rgb(146 60 255 / 42%);
-  transform: scale(1.06);
+  background: #8b5bb8;
+  box-shadow: 0 4px 11px rgb(0 0 0 / 24%);
+  transform: translateY(-2px);
 }
 
 #single_market_id .add_product_fab_tooltip {
