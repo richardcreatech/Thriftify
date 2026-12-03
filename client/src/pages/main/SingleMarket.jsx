@@ -1,12 +1,13 @@
 import {
+  faArrowUpRightFromSquare,
   faEdit,
   faPlus,
   faSearch,
   faTrashCan,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { useCallback, useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { useParams } from "react-router-dom";
 import market_icon from "../../assets/market_icon.png";
 import "../../styles/products.css";
 import { API_BASE_URL } from "../../config/api.js";
@@ -30,12 +31,21 @@ const getProductImage = (product) =>
   product?.images?.[0]?.image_url ??
   market_icon;
 
+const productCardLayouts = [
+  "feature",
+  "standard",
+  "standard",
+  "portrait",
+  "wide",
+  "standard",
+  "standard",
+  "feature",
+];
+
 function SingleMarket() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [productToDelete, setProductToDelete] = useState(null);
   const { id } = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
   const [market, setMarket] = useState(null);
   const [search, setSearch] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
@@ -104,6 +114,8 @@ function SingleMarket() {
 
   const [showProductDrawer, setShowProductDrawer] = useState(false);
   const [viewProduct, setViewProduct] = useState(null);
+  const productDrawerRef = useRef(null);
+  const productDrawerCloseRef = useRef(null);
 
   const openProductDrawer = (product) => {
     setViewProduct(product);
@@ -113,6 +125,55 @@ function SingleMarket() {
   const closeProductDrawer = () => {
     setShowProductDrawer(false);
   };
+
+  useEffect(() => {
+    if (!showProductDrawer) {
+      return;
+    }
+
+    const previousFocus = document.activeElement;
+    const mainContent = document.getElementById("main_content");
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousContentOverflow = mainContent?.style.overflowY;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowProductDrawer(false);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusableElements = productDrawerRef.current?.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+        );
+        const firstElement = focusableElements?.[0];
+        const lastElement = focusableElements?.[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement?.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement?.focus();
+        }
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    if (mainContent) {
+      mainContent.style.overflowY = "hidden";
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    productDrawerCloseRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      if (mainContent) {
+        mainContent.style.overflowY = previousContentOverflow;
+      }
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus?.();
+    };
+  }, [showProductDrawer]);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -124,7 +185,7 @@ function SingleMarket() {
     URL.revokeObjectURL(imagePreview);
   };
 
-  const handleEditProduct = useCallback((product) => {
+  const handleEditProduct = (product) => {
     setSelectedProduct(product);
     setName(product.name ?? "");
     setDescription(product.description ?? "");
@@ -137,7 +198,7 @@ function SingleMarket() {
     setImagePreview(null);
     setActiveTab("details");
     setShowEditModal(true);
-  }, []);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -325,27 +386,6 @@ function SingleMarket() {
     fetchMarket();
   }, [id]);
 
-  useEffect(() => {
-    const { productQuickAction, productId } = location.state ?? {};
-
-    if (!market || !productQuickAction) {
-      return;
-    }
-
-    const product = market.products?.find(
-      (marketProduct) => String(marketProduct.id) === String(productId),
-    );
-
-    if (product && productQuickAction === "edit") {
-      handleEditProduct(product);
-    } else if (product && productQuickAction === "view") {
-      setViewProduct(product);
-      setShowProductDrawer(true);
-    }
-
-    navigate(location.pathname, { replace: true, state: null });
-  }, [handleEditProduct, location.pathname, location.state, market, navigate]);
-
   console.log(market);
 
   return (
@@ -370,7 +410,11 @@ function SingleMarket() {
         </button>
       </header>
 
-      <section className="inventory_overview" aria-label="Inventory overview">
+      <section
+        className="inventory_overview"
+        aria-label="Inventory overview"
+        hidden
+      >
         <article className="inventory_metric">
           <span>Total products</span>
           <strong>{marketProducts.length}</strong>
@@ -707,7 +751,6 @@ function SingleMarket() {
         <div className="products_section_heading">
           <div>
             <h2>All products</h2>
-            <p>{filteredProducts.length} products shown</p>
           </div>
         </div>
 
@@ -768,70 +811,46 @@ function SingleMarket() {
         </div>
 
         <section id="all_my_products">
-          {filteredProducts?.map((i) => (
-            <article key={i.id} className="my_product">
-              <button
-                type="button"
-                className="product_image_button"
-                onClick={() => openProductDrawer(i)}
-                aria-label={`View details for ${i.name}`}
+          {filteredProducts?.map((i, index) => {
+            const isAvailable = Number(i.quantity) > 0;
+            const layout =
+              productCardLayouts[index % productCardLayouts.length];
+
+            return (
+              <article
+                key={i.id}
+                className={`my_product my_product--${layout}`}
               >
-                <img
-                  src={getProductImage(i)}
-                  alt=""
-                />
-              </button>
-
-              <h3 className="product_name">{i.name}</h3>
-
-              <p className="product_price">
-                ₦{Number(i.price).toLocaleString("en-NG")}
-              </p>
-
-              <div className="product_meta">
-                <span className="product_category">
-                  {i.category || "Uncategorised"}
-                </span>
-                <span
-                  className={`product_availability ${
-                    Number(i.quantity) > 0 ? "available" : "out_of_stock"
-                  }`}
-                >
-                  {Number(i.quantity) > 0 ? "Available" : "Out of stock"}
-                </span>
-              </div>
-
-              <p className="product_stock">
-                Stock <strong>{i.quantity ?? 0}</strong>
-              </p>
-
-              <div className="product_actions">
                 <button
                   type="button"
-                  onClick={() => handleEditProduct(i)}
-                  className="product_edit_action"
-                  title={`Edit ${i.name}`}
-                  aria-label={`Edit ${i.name}`}
+                  className="product_image_button"
+                  onClick={() => openProductDrawer(i)}
+                  aria-label={`View details for ${i.name}`}
                 >
-                  <FontAwesomeIcon icon={faEdit} />
-                  <span>Edit</span>
+                  <img src={getProductImage(i)} alt="" />
+                  <span
+                    className={`product_image_status product_availability ${
+                      isAvailable ? "available" : "out_of_stock"
+                    }`}
+                  >
+                    {isAvailable ? "Available" : "Out of stock"}
+                  </span>
+                  <span className="product_image_overlay">
+                    <span className="product_image_copy">
+                      <span className="product_name">{i.name}</span>
+                      <span className="product_price">
+                        ₦{Number(i.price).toLocaleString("en-NG")}
+                      </span>
+                    </span>
+                    <FontAwesomeIcon
+                      icon={faArrowUpRightFromSquare}
+                      aria-hidden="true"
+                    />
+                  </span>
                 </button>
-
-                <button
-                  type="button"
-                  className="product_delete_action"
-                  onClick={() => {
-                    setProductToDelete(i);
-                    setShowDeleteModal(true);
-                  }}
-                  title={`Delete ${i.name}`}
-                  aria-label={`Delete ${i.name}`}
-                >
-                  <FontAwesomeIcon icon={faTrashCan} />
-                </button>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
           {!filteredProducts.length && (
             <p className="products_empty_state">
               {marketProducts.length
@@ -844,6 +863,7 @@ function SingleMarket() {
       {showProductDrawer && viewProduct && (
         <div className="product_drawer_overlay" onClick={closeProductDrawer}>
           <aside
+            ref={productDrawerRef}
             className="product_drawer"
             role="dialog"
             aria-modal="true"
@@ -854,6 +874,7 @@ function SingleMarket() {
               <span>PRODUCT DETAILS</span>
 
               <button
+                ref={productDrawerCloseRef}
                 type="button"
                 className="drawer_close"
                 onClick={closeProductDrawer}
@@ -890,6 +911,21 @@ function SingleMarket() {
                 </div>
 
                 <div className="drawer_field">
+                  <span>Status</span>
+                  <strong
+                    className={`product_availability ${
+                      Number(viewProduct.quantity) > 0
+                        ? "available"
+                        : "out_of_stock"
+                    }`}
+                  >
+                    {Number(viewProduct.quantity) > 0
+                      ? "Available"
+                      : "Out of stock"}
+                  </strong>
+                </div>
+
+                <div className="drawer_field">
                   <span>Condition</span>
                   <strong>{viewProduct.condition || "—"}</strong>
                 </div>
@@ -916,6 +952,19 @@ function SingleMarket() {
               >
                 <FontAwesomeIcon icon={faEdit} />
                 Edit product
+              </button>
+
+              <button
+                type="button"
+                className="drawer_delete_button"
+                onClick={() => {
+                  setProductToDelete(viewProduct);
+                  closeProductDrawer();
+                  setShowDeleteModal(true);
+                }}
+              >
+                <FontAwesomeIcon icon={faTrashCan} />
+                Delete product
               </button>
 
               <button
