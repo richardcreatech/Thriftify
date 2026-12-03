@@ -419,101 +419,199 @@ function SingleMarket() {
 
       {showCreateProduct && (
         <div className="modal_overlay">
-          <div className="create_product_modal">
-            <div className="modal_header">
-              <h2>Create Product</h2>
-
-              <button onClick={() => setShowCreateProduct(false)}>✕</button>
-            </div>
-
-            <form onSubmit={handleSubmit}>
-              <input
-                type="text"
-                placeholder="Product name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-
-              <input
-                type="number"
-                placeholder="Price (₦)"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                required
-              />
-
-              <input
-                type="number"
-                placeholder="Quantity"
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}
-                required
-              />
-
-              {/* Uploading Or Previewing Images */}
-              {/* This part handles file uploads */}
-              <label htmlFor="">Product Image</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImageChange}
-              />
-
-              {imagePreview && (
-                <div className="image_preview">
-                  <img
-                    src={imagePreview}
-                    alt="Preview"
-                    style={{
-                      width: "180px",
-                      borderRadius: "10px",
-                      marginTop: "10px",
-                    }}
-                  />
-                </div>
-              )}
-
-              <h4>Select Category</h4>
-
-              <div className="category_pills">
-                {categories_box.map((item) => (
-                  <button
-                    type="button"
-                    key={item}
-                    className={
-                      category === item
-                        ? "category_pill active"
-                        : "category_pill"
-                    }
-                    onClick={() => setCategory(item)}
-                  >
-                    {item}
-                  </button>
-                ))}
+          <section
+            className="create_product_modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create_product_title"
+            aria-describedby="create_product_description"
+          >
+            <header className="modal_header">
+              <div className="create_product_heading">
+                <span className="create_product_eyebrow">
+                  MARKETPLACE INVENTORY
+                </span>
+                <h2 id="create_product_title">Create Product</h2>
+                <p id="create_product_description">
+                  Add a new item to your marketplace.
+                </p>
               </div>
 
-              <textarea
-                placeholder="Product description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-              />
-
-              <label>Product Condition</label>
-              <select
-                value={condition}
-                onChange={(e) => setCondition(e.target.value)}
-                required
+              <button
+                type="button"
+                onClick={() => setShowCreateProduct(false)}
+                aria-label="Close create product dialog"
               >
-                <option value="">Select condition</option>
-                <option value="new">New</option>
-                <option value="used">Used</option>
-                <option value="refurbished">Refurbished</option>
-              </select>
+                ✕
+              </button>
+            </header>
 
-              <button className="submit_product">Create Product</button>
+            <form onSubmit={handleSubmit}>
+              <div className="create_product_form_content">
+                <section className="create_product_upload">
+                  <div className="create_product_image_picker">
+                    <input
+                      id="create_product_image"
+                      className="create_product_file_input"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                    />
+                    <label htmlFor="create_product_image">
+                      {imagePreview ? (
+                        <img
+                          className="create_product_image_preview"
+                          src={imagePreview}
+                          alt="Product image preview"
+                        />
+                      ) : (
+                        <span
+                          className="create_product_image_placeholder"
+                          aria-hidden="true"
+                        >
+                          +
+                        </span>
+                      )}
+                      <span className="create_product_image_action">
+                        {imagePreview ? "Change image" : "Add photo"}
+                      </span>
+                    </label>
+                  </div>
+                  <div className="create_product_upload_copy">
+                    <span className="create_product_upload_label">
+                      Product Image
+                    </span>
+                    <p>
+                      Add a clear photo so shoppers can see what you are
+                      selling.
+                    </p>
+                    <small>
+                      {imageFile?.name || "PNG, JPG or WebP"}
+                    </small>
+                  </div>
+                </section>
+
+                <section
+                  className="create_product_section"
+                  aria-labelledby="create_product_details_heading"
+                >
+                  <div className="create_product_section_heading">
+                    <span>01</span>
+                    <h3 id="create_product_details_heading">
+                      Product details
+                    </h3>
+                  </div>
+
+                  <label className="create_product_field">
+                    <span>Product name</span>
+                    <input
+                      type="text"
+                      placeholder="Product name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
+                  </label>
+
+                  <div className="create_product_field_grid">
+                    <label className="create_product_field">
+                      <span>Price</span>
+                      <input
+                        type="number"
+                        placeholder="Price (₦)"
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        required
+                      />
+                    </label>
+
+                    <label className="create_product_field">
+                      <span>Quantity</span>
+                      <input
+                        type="number"
+                        placeholder="Quantity"
+                        value={quantity}
+                        onChange={(e) => setQuantity(e.target.value)}
+                        required
+                      />
+                    </label>
+                    <label className="create_product_field create_product_condition_field">
+                      <span>Product Condition</span>
+                      <select
+                        value={condition}
+                        onChange={(e) => setCondition(e.target.value)}
+                        required
+                      >
+                        <option value="">Select condition</option>
+                        <option value="new">New</option>
+                        <option value="used">Used</option>
+                        <option value="refurbished">Refurbished</option>
+                      </select>
+                    </label>
+                  </div>
+                </section>
+
+                <section
+                  className="create_product_section"
+                  aria-labelledby="create_product_about_heading"
+                >
+                  <div className="create_product_section_heading">
+                    <span>02</span>
+                    <h3 id="create_product_about_heading">
+                      Category &amp; description
+                    </h3>
+                  </div>
+
+                  <div className="create_product_category_field">
+                    <h4>Select Category</h4>
+                    <div
+                      className="category_pills"
+                      role="group"
+                      aria-label="Product category"
+                    >
+                      {categories_box.map((item) => (
+                        <button
+                          type="button"
+                          key={item}
+                          className={
+                            category === item
+                              ? "category_pill active"
+                              : "category_pill"
+                          }
+                          aria-pressed={category === item}
+                          onClick={() => setCategory(item)}
+                        >
+                          {item}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <label className="create_product_field">
+                    <span>Product description</span>
+                    <textarea
+                      placeholder="Product description"
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                    />
+                  </label>
+                </section>
+              </div>
+
+              <footer className="create_product_footer">
+                <button
+                  type="button"
+                  className="create_product_cancel"
+                  onClick={() => setShowCreateProduct(false)}
+                >
+                  Cancel
+                </button>
+                <button type="submit" className="submit_product">
+                  Create Product
+                </button>
+              </footer>
             </form>
-          </div>
+          </section>
         </div>
       )}
 
