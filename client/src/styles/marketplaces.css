@@ -171,7 +171,7 @@
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 8px;
   transition: transform 0.22s ease, border-color 0.22s ease,
     box-shadow 0.22s ease;
 }
@@ -187,6 +187,8 @@
   height: 150px;
   margin: 0;
   background: linear-gradient(135deg, #7132a4, #292044);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
 }
 
 .market_logo {
@@ -291,7 +293,7 @@
   color: #fff;
   background: var(--accent);
   border: 1px solid var(--accent);
-  border-radius: 9px;
+  border-radius: 6px;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -314,7 +316,7 @@
   color: var(--app-text);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 6px;
   cursor: pointer;
   transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
@@ -1090,7 +1092,7 @@
   color: var(--app-text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 8px;
   transition: border-color 0.2s, background 0.2s;
 }
 
@@ -1099,7 +1101,15 @@
   border-color: var(--accent);
 }
 
-#marketplace_pg .market_list_logo,
+#marketplace_pg .market_list_logo {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
 #marketplace_pg .market_bio_logo {
   flex: 0 0 auto;
   width: 58px;
@@ -1145,7 +1155,7 @@
   color: var(--app-text);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
