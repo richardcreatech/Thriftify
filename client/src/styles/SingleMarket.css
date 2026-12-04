@@ -1,0 +1,130 @@
+
+#single_market {
+  width: 100%;
+  color: #29252f;
+}
+
+.market_heading {
+  margin-bottom: 35px;
+}
+
+.market_label {
+  color: #8847d7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.market_heading h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.market_heading > div > p:last-child {
+  color: #85808b;
+  font-size: 14px;
+}
+
+.market_content {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 35px;
+  align-items: start;
+}
+
+.market_filters {
+  position: sticky;
+  top: 100px;
+  background: #fff;
+  padding: 22px;
+  border: 1px solid #eeeaf2;
+  border-radius: 10px;
+}
+
+.market_filters h3 {
+  margin: 0 0 25px;
+  font-size: 17px;
+}
+
+.filter_group {
+  padding: 18px 0;
+  border-top: 1px solid #f0edf2;
+}
+
+.filter_group h4 {
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+
+.filter_group label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #77717f;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.filter_group input {
+  accent-color: #8847d7;
+}
+
+.filter_group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #eeeaf2;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  outline: none;
+}
+
+.product_toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.product_toolbar h2 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.product_toolbar p {
+  color: #918b97;
+  font-size: 13px;
+  margin: 0;
+}
+
+.product_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .market_content {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .product_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .market_content {
+    grid-template-columns: 1fr;
+  }
+
+  .market_filters {
+    position: static;
+  }
+
+  .product_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
