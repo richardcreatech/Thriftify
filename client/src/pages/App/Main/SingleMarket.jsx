@@ -1,10 +1,14 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartPlus } from "@fortawesome/free-solid-svg-icons";
 import { markets } from "../../../data/marketData";
+import useCart from "../../../context/useCart";
 import "../../../styles/SingleMarket.css";
 
 function SingleMarket() {
   const { marketId } = useParams();
+  const { addToCart } = useCart();
 
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("popular");
@@ -98,6 +102,19 @@ function SingleMarket() {
                     <h3>{product.name}</h3>
                     <p>₦{product.price.toLocaleString("en-NG")}</p>
                     <small>{product.seller}</small>
+                    <button
+                      className="add_to_cart_button"
+                      onClick={() =>
+                        addToCart({
+                          ...product,
+                          marketId: market.id,
+                          marketName: market.name,
+                        })
+                      }
+                    >
+                      <FontAwesomeIcon icon={faCartPlus} />
+                      Add to cart
+                    </button>
                   </div>
                 </article>
               ))

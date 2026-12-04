@@ -7,6 +7,7 @@ import Dashboard from "./pages/App/Main/Dashboard";
 import Marketplace from "./pages/App/Main/Marketplace";
 import SingleMarket from "./pages/App/Main/SingleMarket";
 import Carts from "./pages/App/Main/Carts";
+import CartProvider from "./context/CartProvider";
 
 export default function App() {
   return (
@@ -17,11 +18,19 @@ export default function App() {
         <Route path="/signup" element={<SignUp />} />
       </Route>
 
-      <Route path="/app" element={<Main />}>
+      <Route
+        path="/app"
+        element={
+          <CartProvider>
+            <Main />
+          </CartProvider>
+        }
+      >
         <Route index element={<Dashboard />} />
         <Route path="markets" element={<Marketplace />} />
         <Route path="/app/markets/:marketId" element={<SingleMarket />} />
-        <Route path="carts" element={<Carts />} />
+        <Route path="cart" element={<Carts />} />
+        <Route path="carts" element={<Navigate to="/app/cart" replace />} />
         {/* 
         <Route path="wishlist" element={<Wishlist />} />
         <Route path="profile" element={<Profile />} />

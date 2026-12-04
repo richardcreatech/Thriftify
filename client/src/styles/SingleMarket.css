@@ -95,6 +95,7 @@
 .market_products {
   min-height: 0;
   overflow-y: auto;
+  padding-bottom: 90px;
 }
 
 .product_toolbar h2 {
@@ -189,4 +190,26 @@
 .market_product_info small {
   color: #918b97;
   font-size: 11px;
+}
+
+.add_to_cart_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #8847d7;
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add_to_cart_button:hover {
+  transform: translateY(-1px);
+  background: #7138ad;
 }

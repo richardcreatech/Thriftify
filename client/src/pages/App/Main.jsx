@@ -3,17 +3,18 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faHouse,
   faBoxesStacked,
-  faBagShopping,
   faHeart,
   faUser,
   faGear,
   faBars,
   faXmark,
+  faCartShopping,
 } from "@fortawesome/free-solid-svg-icons";
 
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 import "../../styles/Main.css";
+import useCart from "../../context/useCart";
 
 const pages = [
   {
@@ -25,11 +26,6 @@ const pages = [
     title: "Marketplace",
     path: "/app/markets",
     icon: faBoxesStacked,
-  },
-  {
-    title: "Carts",
-    path: "/app/carts",
-    icon: faBagShopping,
   },
   {
     title: "Wishlist",
@@ -51,6 +47,7 @@ const pages = [
 function Main() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const { itemCount } = useCart();
 
   const currentPage = pages.find((page) =>
     page.path === "/app"
@@ -128,6 +125,20 @@ function Main() {
           </aside>
         </>
       )}
+
+      <Link
+        to="/app/cart"
+        className="floating_cart"
+        aria-label={`Shopping cart, ${itemCount} ${
+          itemCount === 1 ? "item" : "items"
+        }`}
+        title="Open shopping cart"
+      >
+        <FontAwesomeIcon icon={faCartShopping} />
+        <span className="floating_cart_count" aria-hidden="true">
+          {itemCount > 99 ? "99+" : itemCount}
+        </span>
+      </Link>
     </main>
   );
 }
