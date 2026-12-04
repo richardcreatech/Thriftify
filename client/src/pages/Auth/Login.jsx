@@ -8,7 +8,6 @@ export default function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("login", form); // call your API here
   };
 
   return (
