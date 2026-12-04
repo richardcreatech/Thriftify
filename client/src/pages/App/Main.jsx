@@ -27,8 +27,8 @@ const pages = [
     icon: faBoxesStacked,
   },
   {
-    title: "Orders",
-    path: "/app/orders",
+    title: "Carts",
+    path: "/app/carts",
     icon: faBagShopping,
   },
   {
