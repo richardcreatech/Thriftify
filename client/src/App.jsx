@@ -5,6 +5,7 @@ import SignUp from "./pages/Auth/SignUp";
 import Main from "./pages/App/Main";
 import Dashboard from "./pages/App/Main/Dashboard";
 import Marketplace from "./pages/App/Main/Marketplace";
+import SingleMarket from "./pages/App/Main/SingleMarket";
 
 export default function App() {
   return (
