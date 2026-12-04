@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
+import { markets } from "../../../data/marketData";
 import "../../../styles/SingleMarket.css";
-
 
 function SingleMarket() {
   const { marketId } = useParams();
@@ -9,34 +9,32 @@ function SingleMarket() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("popular");
 
-  // Temporary market data
-  const markets = [
-    {
-      id: "1",
-      name: "The Style Room",
-      description: "Discover fashion, accessories and everyday essentials.",
-      categories: ["All", "Clothing", "Shoes", "Bags", "Accessories"],
-    },
-    {
-      id: "2",
-      name: "Tech Haven",
-      description: "Explore gadgets, electronics and tech essentials.",
-      categories: ["All", "Phones", "Laptops", "Accessories"],
-    },
-    {
-      id: "3",
-      name: "Book Nook",
-      description: "Find books, stationery and learning essentials.",
-      categories: ["All", "Books", "Stationery"],
-    },
-  ];
-
-  const market = markets.find(
-    (item) => item.id === marketId
-  );
+  const market = markets.find((item) => item.id === marketId);
 
   if (!market) {
     return <section id="single_market">Market not found.</section>;
+  }
+
+  // Filter products by category
+  let displayedProducts = [...market.products];
+
+  if (selectedCategory !== "All") {
+    displayedProducts = displayedProducts.filter(
+      (product) => product.category === selectedCategory
+    );
+  }
+
+  // Sort products
+  if (sortBy === "low") {
+    displayedProducts.sort((a, b) => a.price - b.price);
+  } else if (sortBy === "high") {
+    displayedProducts.sort((a, b) => b.price - a.price);
+  } else if (sortBy === "newest") {
+    displayedProducts.sort(
+      (a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)
+    );
+  } else if (sortBy === "popular") {
+    displayedProducts.sort((a, b) => b.popularity - a.popularity);
   }
 
   return (
@@ -50,8 +48,6 @@ function SingleMarket() {
       </header>
 
       <div className="market_content">
-
-        {/* FILTER SIDEBAR */}
         <aside className="market_filters">
           <h3>Filters</h3>
 
@@ -63,7 +59,6 @@ function SingleMarket() {
                 <input
                   type="radio"
                   name="category"
-                  value={category}
                   checked={selectedCategory === category}
                   onChange={() => setSelectedCategory(category)}
                 />
@@ -87,21 +82,30 @@ function SingleMarket() {
           </div>
         </aside>
 
-        {/* PRODUCT AREA */}
         <main className="market_products">
           <div className="product_toolbar">
-            <div>
-              <h2>Discover products</h2>
-              <p>Explore what's available in this market.</p>
-            </div>
+            
           </div>
 
           <div className="product_grid">
-            {/* Product cards will go here */}
-            <p>Your products will appear here.</p>
+            {displayedProducts.length > 0 ? (
+              displayedProducts.map((product) => (
+                <article className="market_product" key={product.id}>
+                  <img src={product.image} alt={product.name} />
+
+                  <div className="market_product_info">
+                    <span>{product.category}</span>
+                    <h3>{product.name}</h3>
+                    <p>₦{product.price.toLocaleString("en-NG")}</p>
+                    <small>{product.seller}</small>
+                  </div>
+                </article>
+              ))
+            ) : (
+              <p>No products found in this category.</p>
+            )}
           </div>
         </main>
-
       </div>
     </section>
   );
