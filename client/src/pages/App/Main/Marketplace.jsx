@@ -7,7 +7,7 @@ import {
   faArrowRight,
   faStore,
 } from "@fortawesome/free-solid-svg-icons";
-
+import { useNavigate } from "react-router-dom";
 import "../../../styles/Marketplace.css";
 
 const markets = [
@@ -54,6 +54,7 @@ const markets = [
 ];
 
 function Marketplace() {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [view, setView] = useState("grid");
 
@@ -144,7 +145,7 @@ function Marketplace() {
                     {market.products} products
                   </span>
 
-                  <button className="market_visit">
+                  <button onClick={() => navigate(`/app/markets/${market.id}`)} className="market_visit">
                     Explore market
                     <FontAwesomeIcon icon={faArrowRight} />
                   </button>

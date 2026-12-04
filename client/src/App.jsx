@@ -17,7 +17,8 @@ export default function App() {
 
       <Route path="/app" element={<Main />}>
         <Route index element={<Dashboard />} />
-         <Route path="markets" element={<Marketplace />} />
+        <Route path="markets" element={<Marketplace />} />
+        <Route path="/app/markets/:marketId" element={<SingleMarket />} />
         {/* <Route path="orders" element={<Orders />} />
         <Route path="wishlist" element={<Wishlist />} />
         <Route path="profile" element={<Profile />} />
